@@ -350,15 +350,15 @@ let lang='zh';
 const t=(zh,en)=>lang==='zh'?zh:en;
 
 const SETS=[
- {code:'A',name:'巴公房子',nameEn:'Bagong House',en:'BAGONG HOUSE',img:'sets/巴公房子/巴公房子.png',
+ {code:'A',name:'巴公房子',nameEn:'Bagong House',en:'BAGONG HOUSE',img:'sets/巴公房子/巴公房子.png',pdf:'print_pdf_v2/图案原稿_A_巴公房子.pdf',
   desc:'完整的巴公房子建筑全景：船头式三角街角立面、清水红砖+米白石材线脚、连续拱券窗与拱廊、转角穹顶塔楼（俄国缠头尖），梧桐点缀，下方横幅题「巴公房子 · 1910」。复古版画质感，依CC授权实拍照形制绘制。主推冰箱贴（圆角R4模切）。',
   descEn:'The complete Bagong House (Banov Mansion): prow-shaped triangular corner facade, fair-faced red brick with cream stone dressings, continuous arched windows and arcade, dome turret on the corner ("Russian onion tip"), plane trees alongside, banner reading "BAGONG HOUSE · WUHAN · 1910". Retro print texture, drawn per CC-licensed photos. Hero product: fridge magnet (R4 die-cut).',
   tag:'建筑全景 · 复古版画',tagEn:'Full building · retro print'},
- {code:'B',name:'黎黄陂路604米',nameEn:'Li Huangpi Rd · 604m',en:'LI HUANGPI RD · 604M',img:'sets/黎黄陂路604米/黎黄陂路604米.png',
+ {code:'B',name:'黎黄陂路604米',nameEn:'Li Huangpi Rd · 604m',en:'LI HUANGPI RD · 604M',img:'sets/黎黄陂路604米/黎黄陂路604米.png',pdf:'print_pdf_v2/图案原稿_B_黎黄陂路604米.pdf',
   desc:'一条砖红街线串起六栋老建筑：杏黄塔楼+银杏、红砖巡捕房、惠罗外廊、信义大楼、珞珈山街红墙、巴公三角尖顶。主推帆布袋（地图式叙事）。',
   descEn:'One brick-red street line links six heritage buildings: apricot tower with ginkgo, red-brick police station, colonnaded store, Xinyi block, Luojia Hill red walls, and the Banov triangle. Hero product: tote bag (map narrative).',
   tag:'街区地图 · 手绘叙事',tagEn:'Street map · hand-drawn narrative'},
- {code:'C',name:'茶港花窗',nameEn:'The Tea Port Window',en:'THE TEA PORT WINDOW',img:'sets/茶港花窗/茶港花窗.png',
+ {code:'C',name:'茶港花窗',nameEn:'The Tea Port Window',en:'THE TEA PORT WINDOW',img:'sets/茶港花窗/茶港花窗.png',pdf:'print_pdf_v2/图案原稿_C_茶港花窗.pdf',
   desc:'水彩晚霞里一扇巴公拱形花窗，透过窗看穹顶、长江大桥与飞鹤；左下角茶箱印 HANKOU TEA，讲万里茶道·东方茶港的故事。主推明信片（留白可手写）。',
   descEn:'An arched Banov window in a watercolor dusk — through it, the dome, the Yangtze bridge and a flying crane; a tea crate stamped HANKOU TEA tells the Tea Port story. Hero product: postcard (space to write).',
   tag:'花窗书信 · 茶港叙事',tagEn:'Window letter · tea-port story'}
@@ -370,7 +370,7 @@ function renderSets(){
    <h3>${lang==='zh'?'《'+s.name+'》':s.nameEn}</h3>
    <p>${t(s.desc,s.descEn)}</p>
    <span class="tag">${t(s.tag,s.tagEn)}</span> <span class="tag">${t('AI生成 · 已标识','AI-generated · labeled')}</span>
-   <button class="imgdl" data-dl="${s.img}">⬇️ ${t('下载图案图片','Download image')}</button></div></div>`).join('');
+   <button class="imgdl" data-dl="${s.pdf}">⬇️ ${t('下载图案PDF','Download pattern PDF')}</button></div></div>`).join('');
 }
 
 const PRODS=[
@@ -460,9 +460,9 @@ document.getElementById('btnEn').onclick=()=>{if(lang!=='en')setLang('en')};
 /* ===== 3D 样品预览 ===== */
 const TEX={A:'mockups/tex_巴公房子.jpg',B:'mockups/tex_黎黄陂路604米.jpg',C:'mockups/tex_茶港花窗.jpg'};
 const MOCKS=[
- {img:'mockups/明信片样机A.jpg',zh:'№A《巴公房子》× 明信片',en:'№A Bagong House × Postcard',dzh:'350g棉卡 · 100×148mm · 亚麻桌布实拍氛围',den:'350gsm cotton card · 100×148mm · linen scene'},
- {img:'mockups/帆布袋样机B.jpg',zh:'№B《黎黄陂路604米》× 帆布袋',en:'№B Li Huangpi Rd × Tote',dzh:'本白棉麻丝网印 · 印花350×400mm · 红砖墙街景',den:'Natural cotton-linen screen print · 350×400mm · brick-wall street'},
- {img:'mockups/冰箱贴样机C.jpg',zh:'№C《茶港花窗》× 冰箱贴',en:'№C Tea Port Window × Magnet',dzh:'3mm亮面亚克力 · 50×70mm圆角R4 · 冰箱门实景',den:'3mm glossy acrylic · 50×70mm R4 · on fridge door'}
+ {img:'mockups/明信片样机A.jpg',pdf:'print_pdf_v2/样机展示_明信片A.pdf',zh:'№A《巴公房子》× 明信片',en:'№A Bagong House × Postcard',dzh:'350g棉卡 · 100×148mm · 亚麻桌布实拍氛围',den:'350gsm cotton card · 100×148mm · linen scene'},
+ {img:'mockups/帆布袋样机B.jpg',pdf:'print_pdf_v2/样机展示_帆布袋B.pdf',zh:'№B《黎黄陂路604米》× 帆布袋',en:'№B Li Huangpi Rd × Tote',dzh:'本白棉麻丝网印 · 印花350×400mm · 红砖墙街景',den:'Natural cotton-linen screen print · 350×400mm · brick-wall street'},
+ {img:'mockups/冰箱贴样机C.jpg',pdf:'print_pdf_v2/样机展示_冰箱贴C.pdf',zh:'№C《茶港花窗》× 冰箱贴',en:'№C Tea Port Window × Magnet',dzh:'3mm亮面亚克力 · 50×70mm圆角R4 · 冰箱门实景',den:'3mm glossy acrylic · 50×70mm R4 · on fridge door'}
 ];
 let d3Set='A',d3Prod='postcard',rx=-8,ry=-22,drag=null,spinTimer=null;
 const stage=document.getElementById('d3Stage'),obj=document.getElementById('d3Obj');
@@ -527,7 +527,7 @@ function renderMocks(){
  document.getElementById('mockGrid').innerHTML=MOCKS.map(m=>`
   <div class="mock"><img src="${m.img}" alt="${t(m.zh,m.en)}" data-zoom="${m.img}">
    <div class="cap">${t(m.zh,m.en)}<small>${t(m.dzh,m.den)} · ${t('AI生成样机','AI mockup')}</small>
-   <button class="imgdl" data-dl="${m.img}">⬇️ ${t('下载样机图','Download mockup')}</button></div></div>`).join('');
+   <button class="imgdl" data-dl="${m.pdf}">⬇️ ${t('下载样机PDF','Download mockup PDF')}</button></div></div>`).join('');
 }
 
 /* ===== 灯箱 ===== */
