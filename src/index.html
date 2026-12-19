@@ -8,16 +8,32 @@
 <style>
 :root{--brick:#9B3B2E;--brick-d:#7a2c21;--cream:#F2E8D5;--brown:#4A3228;--gold:#C7A15A;--ginkgo:#E0B84C;--muted:#8a7663}
 *{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
 body{font-family:"Microsoft YaHei",sans-serif;background:var(--cream);color:var(--brown)}
+section.card{scroll-margin-top:66px}
 body.lang-en .zh-only{display:none!important}
 body.lang-zh .en-only{display:none!important}
-.langbar{position:fixed;top:14px;right:16px;z-index:40;display:flex;gap:6px}
-.langbar button{background:rgba(255,253,248,.95);border:1.5px solid var(--brick);color:var(--brick-d);border-radius:999px;padding:6px 14px;font-size:12px;font-weight:800;cursor:pointer;transition:.15s;box-shadow:0 2px 8px rgba(74,50,40,.18)}
+/* ===== 顶部吸顶导航 ===== */
+.topnav{position:sticky;top:0;z-index:45;background:rgba(255,253,248,.96);backdrop-filter:blur(8px);border-bottom:1px solid #e8d9c0;box-shadow:0 2px 10px rgba(74,50,40,.08)}
+.topnav .navin{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:4px;padding:0 14px;height:52px;overflow-x:auto;scrollbar-width:none}
+.topnav .navin::-webkit-scrollbar{display:none}
+.topnav .brand{font-size:13px;font-weight:800;color:var(--brick-d);white-space:nowrap;margin-right:8px;letter-spacing:1px}
+.topnav .navlink{white-space:nowrap;text-decoration:none;color:var(--brown);font-size:12.5px;font-weight:700;padding:7px 11px;border-radius:999px;transition:.15s;border:1.5px solid transparent;background:transparent;font-family:inherit;cursor:pointer;display:inline-block}
+.topnav .navlink:hover{background:#f7ecdd;color:var(--brick-d)}
+.topnav .navlink.on{background:var(--brick);color:#fff}
+.langbar{margin-left:auto;display:flex;gap:5px;padding-left:10px;flex-shrink:0}
+.langbar button{background:#fff;border:1.5px solid var(--brick);color:var(--brick-d);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800;cursor:pointer;transition:.15s}
 .langbar button.on{background:var(--brick);color:#fff}
-.hero{background:linear-gradient(135deg,#9B3B2E,#7a2c21);color:#fff;padding:34px 28px;text-align:center}
+.hero{background:linear-gradient(135deg,#9B3B2E,#7a2c21);color:#fff;padding:30px 28px 26px;text-align:center}
 .hero h1{font-size:26px;letter-spacing:2px}
 .hero .en{font-size:12px;letter-spacing:4px;color:#f0cdb8;margin-top:6px}
 .hero .badge{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 14px;font-size:12px;margin:12px 4px 0}
+.hero .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.hero .cta a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:13px;font-weight:800;border-radius:999px;padding:9px 20px;transition:.15s}
+.hero .cta a.primary{background:#fff;color:var(--brick-d)}
+.hero .cta a.primary:hover{background:#ffe9d8}
+.hero .cta a.ghost{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.5)}
+.hero .cta a.ghost:hover{background:rgba(255,255,255,.25)}
 .wrap{max-width:1180px;margin:0 auto;padding:24px 18px;display:grid;gap:22px}
 .card{background:#fffdf8;border:1px solid #e8d9c0;border-radius:16px;padding:22px;box-shadow:0 4px 18px rgba(74,50,40,.06)}
 .card h2{color:var(--brick);font-size:18px;margin-bottom:4px}
@@ -62,6 +78,9 @@ body.lang-zh .en-only{display:none!important}
 .dl-btn.busy{opacity:.6;pointer-events:none}
 .dl-all{display:inline-flex;align-items:center;gap:10px;margin-top:14px;background:linear-gradient(135deg,#c05a44,#9B3B2E);color:#fff;border:0;border-radius:12px;padding:12px 22px;font-size:14px;font-weight:800;cursor:pointer}
 .dl-alt{display:block;font-size:10px;color:var(--brick);margin:-2px 0 8px 4px;text-decoration:underline;cursor:pointer}
+.imgdl{display:inline-block;margin-top:8px;background:#fff;border:1.5px solid var(--brick);color:var(--brick-d);border-radius:8px;padding:6px 11px;font-size:11.5px;font-weight:800;cursor:pointer;transition:.15s}
+.imgdl:hover{background:var(--brick);color:#fff}
+.mock .cap .imgdl{margin-top:6px;padding:5px 9px;font-size:11px}
 .tip{font-size:11px;color:var(--muted);margin-top:8px}
 .note{background:#fdf6e7;border:1px solid #ecd9a8;color:#8a6a38;border-radius:10px;padding:10px 13px;font-size:12px;line-height:1.8}
 .lb{position:fixed;inset:0;background:rgba(40,25,18,.88);display:none;place-items:center;z-index:50;cursor:zoom-out}
@@ -72,12 +91,19 @@ body.lang-zh .en-only{display:none!important}
 .src{font-size:12px;line-height:2;color:#6b5540}
 .src a{color:var(--brick)}
 /* ===== 3D 样品预览 ===== */
-.d3-wrap{display:grid;grid-template-columns:250px 1fr;gap:18px}
-.d3-side{display:flex;flex-direction:column;gap:10px}
-.d3-group{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:1px;margin-top:4px}
+.d3-wrap{display:grid;grid-template-columns:1fr;gap:14px}
+.d3-side{display:grid;grid-template-columns:auto 1fr auto 1fr;align-items:center;gap:8px 12px;background:#fdf6e7;border:1px solid #ecd9a8;border-radius:12px;padding:12px 14px}
+.d3-group{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:1px;white-space:nowrap}
 .d3-pick{display:flex;flex-wrap:wrap;gap:6px}
-.d3-pick button{background:#fff;border:1.5px solid #e3c9a8;color:var(--brick-d);border-radius:9px;padding:7px 10px;font-size:12px;font-weight:700;cursor:pointer;transition:.15s}
+.d3-pick button{background:#fff;border:1.5px solid #e3c9a8;color:var(--brick-d);border-radius:9px;padding:8px 13px;font-size:12.5px;font-weight:700;cursor:pointer;transition:.15s}
 .d3-pick button.on{background:var(--brick);color:#fff;border-color:var(--brick)}
+.d3-side .note{grid-column:1/-1;margin-top:2px}
+.d3-main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.d3-mockcol .mocktitle{font-size:12px;font-weight:800;color:var(--brick-d);letter-spacing:1px;margin-bottom:8px}
+.d3-mockcol .mock-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:0}
+.d3-mockcol .mock{display:grid;grid-template-columns:120px 1fr;align-items:stretch}
+.d3-mockcol .mock img{aspect-ratio:1;height:100%}
+.d3-mockcol .mock .cap{display:flex;flex-direction:column;justify-content:center}
 .d3-stage{background:radial-gradient(ellipse at 50% 30%,#fdf6e7,#f0e2c8);border:1px solid #eadbc2;border-radius:14px;min-height:430px;display:grid;place-items:center;perspective:1100px;overflow:hidden;position:relative;touch-action:none;cursor:grab}
 .d3-stage:active{cursor:grabbing}
 .d3-obj{position:relative;transform-style:preserve-3d;transition:transform .08s linear}
@@ -113,27 +139,80 @@ body.lang-zh .en-only{display:none!important}
 .mock img{width:100%;aspect-ratio:1;object-fit:cover;cursor:zoom-in;display:block}
 .mock .cap{padding:10px 12px;font-size:12px;color:var(--brick-d);font-weight:700}
 .mock .cap small{display:block;font-weight:400;color:var(--muted);font-size:11px;margin-top:2px}
-@media(max-width:860px){.chat{grid-template-columns:1fr}.dl-grid{grid-template-columns:1fr}.d3-wrap{grid-template-columns:1fr}}
+/* ===== 规格+下载 并排工作区 ===== */
+.workzone{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:start}
+.workzone .card{height:100%}
+.workzone .dl-grid{grid-template-columns:1fr;gap:12px}
+.workzone .dl-set{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 8px;align-items:start}
+.workzone .dl-set h4{grid-column:1/-1;margin-bottom:4px;padding-bottom:6px;border-bottom:1px dashed #e3c9a8}
+.workzone .dl-item{display:flex;flex-direction:column;min-width:0}
+.workzone .dl-btn{margin-bottom:2px;padding:9px 10px;flex-direction:column;align-items:flex-start;gap:2px}
+.workzone .dl-alt{margin:0 0 2px 4px}
+.backtop{position:fixed;right:18px;bottom:22px;z-index:40;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--brick);background:rgba(255,253,248,.95);color:var(--brick-d);font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 3px 10px rgba(74,50,40,.2);opacity:0;pointer-events:none;transition:.25s}
+.backtop.on{opacity:1;pointer-events:auto}
+.backtop:hover{background:var(--brick);color:#fff}
+/* ===== 右下角悬浮语言小助手 ===== */
+.fab{position:fixed;right:18px;bottom:74px;z-index:60;display:flex;align-items:center;gap:9px;background:linear-gradient(135deg,var(--brick),#7a2c21);color:#fff;border:0;border-radius:999px;padding:13px 17px;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 5px 18px rgba(74,50,40,.32);transition:.2s;font-family:inherit}
+.fab:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(74,50,40,.4)}
+.fab .av{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:15px}
+.fab .ping{width:8px;height:8px;border-radius:50%;background:#ffd98a;box-shadow:0 0 0 0 rgba(255,217,138,.7);animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,217,138,.7)}70%{box-shadow:0 0 0 8px rgba(255,217,138,0)}100%{box-shadow:0 0 0 0 rgba(255,217,138,0)}}
+.fab.hide{opacity:0;pointer-events:none;transform:scale(.9)}
+.assist{position:fixed;right:18px;bottom:74px;z-index:61;width:370px;max-width:calc(100vw - 24px);background:#fffdf8;border:1.5px solid var(--brick);border-radius:16px;box-shadow:0 16px 46px rgba(74,50,40,.3);overflow:hidden;display:flex;flex-direction:column;opacity:0;transform:translateY(14px) scale(.97);pointer-events:none;transition:.25s}
+.assist.on{opacity:1;transform:none;pointer-events:auto}
+.assist-hd{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(135deg,var(--brick),#7a2c21);color:#fff}
+.assist-hd .av{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:18px}
+.assist-hd .tt{flex:1;min-width:0}
+.assist-hd .tt b{display:block;font-size:13px;letter-spacing:.5px}
+.assist-hd .tt small{font-size:10px;opacity:.82}
+.assist-hd .x{background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:8px;width:28px;height:28px;font-size:18px;line-height:1;cursor:pointer;transition:.15s}
+.assist-hd .x:hover{background:rgba(255,255,255,.32)}
+.assist .tasks{flex-direction:row;gap:6px;padding:10px 12px 4px;overflow-x:auto;flex-wrap:nowrap}
+.assist .task{flex:0 0 auto;white-space:nowrap;font-size:11.5px;padding:7px 10px;border-radius:999px}
+.assist .chatbox{min-height:0;border:0;border-radius:0;background:transparent;border-top:1px dashed #e3c9a8;margin-top:6px}
+.assist .log{padding:12px 14px;max-height:340px;min-height:150px;gap:9px}
+.assist .bubble{max-width:86%;font-size:12.5px;line-height:1.75}
+.assist .inputrow{padding:9px 10px}
+.assist .inputrow input{font-size:12.5px;padding:9px 10px}
+.assist .inputrow button{padding:0 14px;font-size:12.5px}
+@media(max-width:960px){.workzone{grid-template-columns:1fr}.d3-main{grid-template-columns:1fr}.d3-mockcol .mock-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.d3-mockcol .mock{display:block}.d3-mockcol .mock img{height:auto}}
+@media(max-width:860px){.chat{grid-template-columns:1fr}.dl-grid{grid-template-columns:1fr}.d3-side{grid-template-columns:1fr}.topnav .brand{display:none}}
+@media(max-width:640px){.hero h1{font-size:21px}.hero{padding:22px 14px 20px}.card{padding:16px}.wrap{padding:16px 10px;gap:16px}.d3-stage{min-height:360px}.spec-table{font-size:11px}.spec-table th,.spec-table td{padding:6px 5px}.workzone .dl-set{grid-template-columns:1fr}.hero .cta a{padding:8px 14px;font-size:12px}.assist{right:10px;left:10px;width:auto;bottom:70px}.assist .log{max-height:46vh}.topnav .navlink{padding:6px 8px;font-size:11.5px}.fab{right:12px;bottom:14px;padding:11px 15px}.backtop{bottom:14px;right:66px}}
 </style>
 </head>
 <body class="lang-zh">
-<div class="langbar">
-  <button id="btnZh" class="on">中</button>
-  <button id="btnEn">EN</button>
-</div>
+<nav class="topnav">
+  <div class="navin">
+    <span class="brand">🧱 <span class="zh-only">红砖档案</span><span class="en-only">BRICK ARCHIVE</span></span>
+    <a class="navlink" href="#sec-sets"><span class="zh-only">① 图案</span><span class="en-only">① Designs</span></a>
+    <a class="navlink" href="#sec-3d"><span class="zh-only">② 3D样品</span><span class="en-only">② 3D Samples</span></a>
+    <a class="navlink" href="#sec-spec"><span class="zh-only">③⑤ 规格·下载</span><span class="en-only">③⑤ Specs·Files</span></a>
+    <button class="navlink" id="navChat" type="button"><span class="zh-only">💬 设计助手</span><span class="en-only">💬 Design Bot</span></button>
+    <a class="navlink" href="#sec-src"><span class="zh-only">⑥ 合规</span><span class="en-only">⑥ Sources</span></a>
+    <div class="langbar">
+      <button id="btnZh" class="on">中</button>
+      <button id="btnEn">EN</button>
+    </div>
+  </div>
+</nav>
 <div class="hero">
   <h1 class="zh-only">汉口 · 红砖档案</h1>
   <h1 class="en-only">Hankou · Brick Archive</h1>
   <div class="en">HANKOU BRICK ARCHIVE · PATTERN DESIGN STUDIO</div>
-  <span class="badge zh-only">№A 红砖三角</span><span class="badge en-only">№A The Brick Triangle</span>
+  <span class="badge zh-only">№A 巴公房子</span><span class="badge en-only">№A Bagong House</span>
   <span class="badge zh-only">№B 黎黄陂路604米</span><span class="badge en-only">№B Li Huangpi Rd · 604m</span>
   <span class="badge zh-only">№C 茶港花窗</span><span class="badge en-only">№C The Tea Port Window</span>
   <span class="badge zh-only">3套图案 × 3产品 = 9份印刷稿 · 带出血刀线 · 可直接打样</span>
   <span class="badge en-only">3 designs × 3 products = 9 print-ready PDFs · bleed &amp; cut lines · ready for proofing</span>
+  <div class="cta">
+    <a class="primary" href="#sec-dl"><span class="zh-only">⬇️ 直达下载印刷稿</span><span class="en-only">⬇️ Get Print PDFs</span></a>
+    <a class="ghost" href="#sec-3d"><span class="zh-only">🧊 看 3D 样品</span><span class="en-only">🧊 View 3D Samples</span></a>
+    <a class="ghost" href="mobile3d/index.html"><span class="zh-only">📱 手机版 3D</span><span class="en-only">📱 Mobile 3D</span></a>
+  </div>
 </div>
 <div class="wrap">
 
-  <section class="card">
+  <section class="card" id="sec-sets">
     <h2 class="zh-only">① 三套原创图案（AI 生成 · 已标识）</h2>
     <h2 class="en-only">① Three Original Designs (AI-generated · labeled)</h2>
     <div class="sub zh-only">统一色谱：砖红 #9B3B2E · 米白 #F2E8D5 · 深棕 #4A3228 · 铜金 #C7A15A · 银杏黄 #E0B84C ｜ 点击图案可放大</div>
@@ -141,12 +220,11 @@ body.lang-zh .en-only{display:none!important}
     <div class="sets" id="sets"></div>
   </section>
 
-  <section class="card">
+  <section class="card" id="sec-3d">
     <h2 class="zh-only">② 3D 样品预览 · 图案真实上身</h2>
     <h2 class="en-only">② 3D Sample Preview · art on real products</h2>
-    <div class="sub zh-only">选图案 + 选产品，按住鼠标左右拖动旋转看正反面；下方另有三张实物样机图（AI 生成 · 已标识）</div>
-    <div class="sub en-only">Pick a design + a product, drag to rotate and see both sides; three realistic mockups below (AI-generated · labeled)</div>
-    <a href="mobile3d/index.html" style="display:inline-block;background:var(--brick);color:#fff;border-radius:9px;padding:8px 14px;font-size:12px;font-weight:700;text-decoration:none;margin-bottom:10px"><span class="zh-only">📱 手机版 3D 预览（触屏优化 · 轻量秒开）</span><span class="en-only">📱 Mobile 3D Preview (touch-optimized · lightweight)</span></a>
+    <div class="sub zh-only">选图案 + 选产品，按住鼠标左右拖动旋转看正反面；右侧为三张实物样机图（AI 生成 · 已标识）</div>
+    <div class="sub en-only">Pick a design + a product, drag to rotate and see both sides; realistic mockups on the right (AI-generated · labeled)</div>
     <div class="d3-wrap">
       <div class="d3-side">
         <div class="d3-group zh-only">选图案</div><div class="d3-group en-only">DESIGN</div>
@@ -155,23 +233,29 @@ body.lang-zh .en-only{display:none!important}
         <div class="d3-pick" id="d3Prods"></div>
         <div class="note" id="d3Info" style="font-size:11px"></div>
       </div>
-      <div>
-        <div class="d3-stage" id="d3Stage">
-          <div class="d3-obj" id="d3Obj"></div>
-          <div class="d3-hint zh-only">🖱️ 按住拖动旋转 · 双击翻面</div>
-          <div class="d3-hint en-only">🖱️ Drag to rotate · double-click to flip</div>
+      <div class="d3-main">
+        <div>
+          <div class="d3-stage" id="d3Stage">
+            <div class="d3-obj" id="d3Obj"></div>
+            <div class="d3-hint zh-only">🖱️ 按住拖动旋转 · 双击翻面</div>
+            <div class="d3-hint en-only">🖱️ Drag to rotate · double-click to flip</div>
+          </div>
+          <div class="d3-btns">
+            <button id="d3Flip"><span class="zh-only">🔄 翻到背面</span><span class="en-only">🔄 Flip</span></button>
+            <button id="d3Spin"><span class="zh-only">✨ 转一圈</span><span class="en-only">✨ Spin</span></button>
+            <button id="d3Reset"><span class="zh-only">↺ 复位</span><span class="en-only">↺ Reset</span></button>
+          </div>
         </div>
-        <div class="d3-btns">
-          <button id="d3Flip"><span class="zh-only">🔄 翻到背面</span><span class="en-only">🔄 Flip</span></button>
-          <button id="d3Spin"><span class="zh-only">✨ 转一圈</span><span class="en-only">✨ Spin</span></button>
-          <button id="d3Reset"><span class="zh-only">↺ 复位</span><span class="en-only">↺ Reset</span></button>
+        <div class="d3-mockcol">
+          <div class="mocktitle"><span class="zh-only">📸 实物样机图（点击放大）</span><span class="en-only">📸 Realistic mockups (click to zoom)</span></div>
+          <div class="mock-grid" id="mockGrid"></div>
         </div>
       </div>
     </div>
-    <div class="mock-grid" id="mockGrid"></div>
   </section>
 
-  <section class="card">
+  <div class="workzone">
+  <section class="card" id="sec-spec">
     <h2 class="zh-only">③ 印刷规格（严格印刷标准）</h2>
     <h2 class="en-only">③ Print Specifications (production standard)</h2>
     <div class="sub zh-only">每套图案自动套用到三种产品，CMYK · 出血 · 刀线 · 安全线 · 裁切角标齐全</div>
@@ -197,34 +281,22 @@ body.lang-zh .en-only{display:none!important}
       <div class="li"><span class="sw" style="border-color:#322a24"></span><span class="zh-only">黑色角线 = 裁切角标</span><span class="en-only">Black corners = crop marks</span></div>
       <div class="li">📄 <span class="zh-only">页面外沿 = 出血边界（图案已铺满，裁切不露白）</span><span class="en-only">Page edge = bleed boundary (art extended, no white edges)</span></div>
     </div>
+    <div class="note" style="margin-top:14px"><span class="zh-only">🖨️ <b>打样三步</b>：❶ 右侧点击下载 PDF → ❷ 打印选「实际大小 100%」勿缩放 → ❸ 沿洋红刀线裁切（冰箱贴圆角R4模切）。批量前先打1样核色。</span><span class="en-only">🖨️ <b>Proofing in 3 steps</b>: ❶ download a PDF on the right → ❷ print at 100% actual size (no scaling) → ❸ cut along the magenta line (R4 die-cut for magnets). Proof one copy before bulk.</span></div>
   </section>
 
-  <section class="card">
-    <h2 class="zh-only">④ 设计助手 · 在线对话</h2>
-    <h2 class="en-only">④ Design Assistant · Live Chat</h2>
-    <div class="sub zh-only">左边选问题、右边立刻回答；也可以自己打字问（离线内置知识，无需联网）</div>
-    <div class="sub en-only">Pick a question on the left or type your own — built-in offline knowledge, no internet needed</div>
-    <div class="chat">
-      <div class="tasks" id="tasks"></div>
-      <div class="chatbox">
-        <div class="log" id="log"></div>
-        <div class="inputrow"><input id="inp"><button id="send"><span class="zh-only">发送</span><span class="en-only">Send</span></button></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="card">
-    <h2 class="zh-only">⑤ 下载印刷文件（带出血 · 刀线 · 点击即下载可直接打印）</h2>
-    <h2 class="en-only">⑤ Download Print Files (bleed · cut lines · click to download & print)</h2>
-    <div class="sub zh-only">点击即下载标准印刷 PDF（CMYK），不是图片。每份含刀线/安全线/裁切角标/规格页脚。</div>
-    <div class="sub en-only">Click to download production PDFs (CMYK), not images. Each includes cut lines, safety lines, crop marks and a spec footer.</div>
+  <section class="card" id="sec-dl">
+    <h2 class="zh-only">⑤ 下载印刷文件（点击即下载 · 可直接打印）</h2>
+    <h2 class="en-only">⑤ Download Print Files (click to download &amp; print)</h2>
+    <div class="sub zh-only">标准印刷 PDF（CMYK），不是图片。每份含刀线/安全线/裁切角标/规格页脚。</div>
+    <div class="sub en-only">Production PDFs (CMYK), not images. Each includes cut lines, safety lines, crop marks and a spec footer.</div>
     <div class="dl-grid" id="dlGrid"></div>
     <button class="dl-all" id="dlAll"><span class="zh-only">⬇️ 一键下载全部（9份印刷稿 + 规格说明 ZIP）</span><span class="en-only">⬇️ Download All (9 PDFs + spec sheet, ZIP)</span></button>
     <p class="tip zh-only">点击后文件直接保存到电脑「下载」文件夹；打印选「实际大小 100%」，沿洋红刀线裁切。若浏览器询问请选"允许下载"；受限预览面板中可点「↗ 新标签打开」。</p>
     <p class="tip en-only">Files save straight to your Downloads folder. Print at 100% actual size and cut along the magenta line. If asked, choose "Allow downloads"; in a restricted preview, use "↗ Open in new tab".</p>
   </section>
+  </div>
 
-  <section class="card">
+  <section class="card" id="sec-src">
     <h2 class="zh-only">⑥ 素材来源与合规（红线自查）</h2>
     <h2 class="en-only">⑥ Sources &amp; Compliance</h2>
     <div class="src zh-only">
@@ -247,6 +319,29 @@ body.lang-zh .en-only{display:none!important}
 
 <div class="lb" id="lb"><img id="lbImg" alt=""></div>
 <div class="toast" id="toast"></div>
+<button class="backtop" id="backtop" title="回到顶部">↑</button>
+
+<!-- 右下角悬浮语言小助手 -->
+<button class="fab" id="fab" type="button" aria-label="设计助手">
+  <span class="av">💬</span>
+  <span class="zh-only">设计助手</span><span class="en-only">Design Bot</span>
+  <span class="ping"></span>
+</button>
+<div class="assist" id="assist" role="dialog" aria-label="设计助手对话窗口">
+  <div class="assist-hd">
+    <div class="av">🧱</div>
+    <div class="tt">
+      <b class="zh-only">红砖档案 · 设计助手</b><b class="en-only">Brick Archive · Design Bot</b>
+      <small class="zh-only">● 在线 · 内置知识离线可答</small><small class="en-only">● Online · built-in knowledge, works offline</small>
+    </div>
+    <button class="x" id="assistClose" type="button" aria-label="关闭">×</button>
+  </div>
+  <div class="tasks" id="tasks"></div>
+  <div class="chatbox">
+    <div class="log" id="log"></div>
+    <div class="inputrow"><input id="inp"><button id="send" type="button"><span class="zh-only">发送</span><span class="en-only">Send</span></button></div>
+  </div>
+</div>
 
 <script>
 /*EMBED_START*/const EMBED={};/*EMBED_END*/
@@ -255,10 +350,10 @@ let lang='zh';
 const t=(zh,en)=>lang==='zh'?zh:en;
 
 const SETS=[
- {code:'A',name:'红砖三角',nameEn:'The Brick Triangle',en:'THE BRICK TRIANGLE',img:'sets/红砖三角/红砖三角.png',
-  desc:'把巴公房子的等腰三角平面做成复古徽章：砖红底+米白砖缝，顶角托穹顶塔楼，内嵌拱窗与罗马壁柱线。主推冰箱贴（圆角R4模切）。',
-  descEn:'The Banov House triangular floor plan turned into a retro badge: brick-red field with cream mortar lines, dome turret on the apex, arched window and pilaster motifs inside. Hero product: fridge magnet (R4 die-cut).',
-  tag:'建筑符号 · 几何复古',tagEn:'Architectural symbol · retro geometry'},
+ {code:'A',name:'巴公房子',nameEn:'Bagong House',en:'BAGONG HOUSE',img:'sets/巴公房子/巴公房子.png',
+  desc:'完整的巴公房子建筑全景：船头式三角街角立面、清水红砖+米白石材线脚、连续拱券窗与拱廊、转角穹顶塔楼（俄国缠头尖），梧桐点缀，下方横幅题「巴公房子 · 1910」。复古版画质感，依CC授权实拍照形制绘制。主推冰箱贴（圆角R4模切）。',
+  descEn:'The complete Bagong House (Banov Mansion): prow-shaped triangular corner facade, fair-faced red brick with cream stone dressings, continuous arched windows and arcade, dome turret on the corner ("Russian onion tip"), plane trees alongside, banner reading "BAGONG HOUSE · WUHAN · 1910". Retro print texture, drawn per CC-licensed photos. Hero product: fridge magnet (R4 die-cut).',
+  tag:'建筑全景 · 复古版画',tagEn:'Full building · retro print'},
  {code:'B',name:'黎黄陂路604米',nameEn:'Li Huangpi Rd · 604m',en:'LI HUANGPI RD · 604M',img:'sets/黎黄陂路604米/黎黄陂路604米.png',
   desc:'一条砖红街线串起六栋老建筑：杏黄塔楼+银杏、红砖巡捕房、惠罗外廊、信义大楼、珞珈山街红墙、巴公三角尖顶。主推帆布袋（地图式叙事）。',
   descEn:'One brick-red street line links six heritage buildings: apricot tower with ginkgo, red-brick police station, colonnaded store, Xinyi block, Luojia Hill red walls, and the Banov triangle. Hero product: tote bag (map narrative).',
@@ -274,7 +369,8 @@ function renderSets(){
    <div class="info"><div class="no">№${s.code} · ${s.en}</div>
    <h3>${lang==='zh'?'《'+s.name+'》':s.nameEn}</h3>
    <p>${t(s.desc,s.descEn)}</p>
-   <span class="tag">${t(s.tag,s.tagEn)}</span> <span class="tag">${t('AI生成 · 已标识','AI-generated · labeled')}</span></div></div>`).join('');
+   <span class="tag">${t(s.tag,s.tagEn)}</span> <span class="tag">${t('AI生成 · 已标识','AI-generated · labeled')}</span>
+   <button class="imgdl" data-dl="${s.img}">⬇️ ${t('下载图案图片','Download image')}</button></div></div>`).join('');
 }
 
 const PRODS=[
@@ -286,8 +382,8 @@ function renderDl(){
  document.getElementById('dlGrid').innerHTML=SETS.map(s=>{
   const btns=PRODS.map(p=>{
    const f=`print_pdf_v2/${s.code}_${s.name}_${p.suffix}`;
-   return `<a class="dl-btn" href="${f}" download>${p.icon} ${t(p.n,p.nEn)}<small>${t(p.spec,p.specEn)}</small></a>
-   <a class="dl-alt" href="${f}" data-alt="${f}">${t('↗ 备用：新窗口保存','↗ Alt: save in new window')}</a>`;
+   return `<div class="dl-item"><a class="dl-btn" href="${f}" download>${p.icon} ${t(p.n,p.nEn)}<small>${t(p.spec,p.specEn)}</small></a>
+   <a class="dl-alt" href="${f}" data-alt="${f}">${t('↗ 备用：新窗口保存','↗ Alt: save in new window')}</a></div>`;
   }).join('');
   return `<div class="dl-set"><h4>№${s.code} ${lang==='zh'?'《'+s.name+'》':s.nameEn}</h4>${btns}</div>`;
  }).join('');
@@ -306,10 +402,10 @@ const TASKS=[
  ['download','⬇️ 在哪里下载印刷稿？','⬇️ Where to download print files?']
 ];
 const REPLY={
- welcome:{zh:'你好！我是红砖档案设计助手。本系列为江岸老街做三套原创图案：№A红砖三角（巴公房子）、№B黎黄陂路604米（街区地图）、№C茶港花窗（东方茶港），每套自动套用明信片/帆布袋/冰箱贴，共9份可直接打样的印刷稿。',
-  en:'Hi! I am the Brick Archive design assistant. This series creates 3 original designs for the Jiang\'an old streets: №A The Brick Triangle (Banov House), №B Li Huangpi Rd 604m (street map), №C The Tea Port Window. Each is auto-applied to postcard / tote / magnet — 9 proof-ready print PDFs in total.'},
- sets:{zh:'三套图案：<br>№A《红砖三角》——巴公房子三角平面+穹顶塔楼做成复古徽章，主推冰箱贴；<br>№B《黎黄陂路604米》——一条砖红街线串6栋老建筑+过早/咖啡/梧桐/猫，主推帆布袋；<br>№C《茶港花窗》——拱形花窗透出穹顶、长江大桥与飞鹤，茶箱讲万里茶道，主推明信片。<br>统一砖红/米白/深棕/铜金色谱。',
-  en:'Three designs:<br>№A The Brick Triangle — Banov House plan + dome turret as a retro badge; hero: magnet.<br>№B Li Huangpi Rd 604m — one street line links 6 heritage buildings with noodles/coffee/plane trees/cat; hero: tote.<br>№C The Tea Port Window — dome, bridge and crane seen through an arched window; tea crate tells the Tea Road story; hero: postcard.<br>Unified brick/cream/brown/copper palette.'},
+ welcome:{zh:'你好！我是红砖档案设计助手。本系列为江岸老街做三套原创图案：№A巴公房子（完整建筑全景）、№B黎黄陂路604米（街区地图）、№C茶港花窗（东方茶港），每套自动套用明信片/帆布袋/冰箱贴，共9份可直接打样的印刷稿。',
+  en:'Hi! I am the Brick Archive design assistant. This series creates 3 original designs for the Jiang\'an old streets: №A Bagong House (full building panorama), №B Li Huangpi Rd 604m (street map), №C The Tea Port Window. Each is auto-applied to postcard / tote / magnet — 9 proof-ready print PDFs in total.'},
+ sets:{zh:'三套图案：<br>№A《巴公房子》——完整百年红砖建筑全景，船头三角立面+拱券窗+穹顶塔楼，复古版画，主推冰箱贴；<br>№B《黎黄陂路604米》——一条砖红街线串6栋老建筑+过早/咖啡/梧桐/猫，主推帆布袋；<br>№C《茶港花窗》——拱形花窗透出穹顶、长江大桥与飞鹤，茶箱讲万里茶道，主推明信片。<br>统一砖红/米白/深棕/铜金色谱。',
+  en:'Three designs:<br>№A Bagong House — full panorama of the century-old red-brick building, prow facade + arched windows + dome turret, retro print; hero: magnet.<br>№B Li Huangpi Rd 604m — one street line links 6 heritage buildings with noodles/coffee/plane trees/cat; hero: tote.<br>№C The Tea Port Window — dome, bridge and crane seen through an arched window; tea crate tells the Tea Road story; hero: postcard.<br>Unified brick/cream/brown/copper palette.'},
  size:{zh:'印刷规格（严格标准）：<br>• 明信片：成品100×148mm，出血3mm，页面106×154mm，300DPI<br>• 帆布袋：印花350×400mm，出血10mm，页面370×420mm，150DPI<br>• 冰箱贴：成品50×70mm，出血3mm，页面56×76mm，300DPI，圆角R4模切<br>全部CMYK；洋红实线=刀线，青色虚线=安全线，四角黑色裁切角标；图案已铺满出血区，裁切不露白。',
   en:'Print specs (strict standard):<br>• Postcard: trim 100×148mm, 3mm bleed, doc 106×154mm, 300DPI<br>• Tote: print 350×400mm, 10mm bleed, doc 370×420mm, 150DPI<br>• Magnet: trim 50×70mm, 3mm bleed, doc 56×76mm, 300DPI, R4 rounded die-cut<br>All CMYK; magenta solid = cut line, cyan dashed = safety line, black crop marks; art extends into bleed — no white edges after trimming.'},
  print:{zh:'打样三步：①下载对应PDF；②打印选「实际大小/100%」，不要缩放；③沿洋红刀线裁切（冰箱贴按圆角R4模切）。建议：明信片350g棉卡、冰箱贴锌合金≥2.5mm或亚克力3mm、帆布袋本白棉麻丝网印。批量前先打1个样确认颜色材质。',
@@ -362,9 +458,9 @@ document.getElementById('btnZh').onclick=()=>{if(lang!=='zh')setLang('zh')};
 document.getElementById('btnEn').onclick=()=>{if(lang!=='en')setLang('en')};
 
 /* ===== 3D 样品预览 ===== */
-const TEX={A:'mockups/tex_红砖三角.jpg',B:'mockups/tex_黎黄陂路604米.jpg',C:'mockups/tex_茶港花窗.jpg'};
+const TEX={A:'mockups/tex_巴公房子.jpg',B:'mockups/tex_黎黄陂路604米.jpg',C:'mockups/tex_茶港花窗.jpg'};
 const MOCKS=[
- {img:'mockups/明信片样机A.jpg',zh:'№A《红砖三角》× 明信片',en:'№A The Brick Triangle × Postcard',dzh:'350g棉卡 · 100×148mm · 亚麻桌布实拍氛围',den:'350gsm cotton card · 100×148mm · linen scene'},
+ {img:'mockups/明信片样机A.jpg',zh:'№A《巴公房子》× 明信片',en:'№A Bagong House × Postcard',dzh:'350g棉卡 · 100×148mm · 亚麻桌布实拍氛围',den:'350gsm cotton card · 100×148mm · linen scene'},
  {img:'mockups/帆布袋样机B.jpg',zh:'№B《黎黄陂路604米》× 帆布袋',en:'№B Li Huangpi Rd × Tote',dzh:'本白棉麻丝网印 · 印花350×400mm · 红砖墙街景',den:'Natural cotton-linen screen print · 350×400mm · brick-wall street'},
  {img:'mockups/冰箱贴样机C.jpg',zh:'№C《茶港花窗》× 冰箱贴',en:'№C Tea Port Window × Magnet',dzh:'3mm亮面亚克力 · 50×70mm圆角R4 · 冰箱门实景',den:'3mm glossy acrylic · 50×70mm R4 · on fridge door'}
 ];
@@ -430,7 +526,8 @@ document.getElementById('d3Spin').onclick=()=>{
 function renderMocks(){
  document.getElementById('mockGrid').innerHTML=MOCKS.map(m=>`
   <div class="mock"><img src="${m.img}" alt="${t(m.zh,m.en)}" data-zoom="${m.img}">
-   <div class="cap">${t(m.zh,m.en)}<small>${t(m.dzh,m.den)} · ${t('AI生成样机','AI mockup')}</small></div></div>`).join('');
+   <div class="cap">${t(m.zh,m.en)}<small>${t(m.dzh,m.den)} · ${t('AI生成样机','AI mockup')}</small>
+   <button class="imgdl" data-dl="${m.img}">⬇️ ${t('下载样机图','Download mockup')}</button></div></div>`).join('');
 }
 
 /* ===== 灯箱 ===== */
@@ -456,34 +553,53 @@ function b64ToBlob(b64,mime){
  for(let i=0;i<len;i++)arr[i]=bin.charCodeAt(i);
  return new Blob([arr],{type:mime});
 }
+function fileMime(url){return url.endsWith('.zip')?'application/zip':url.endsWith('.pdf')?'application/pdf':url.endsWith('.png')?'image/png':url.endsWith('.jpg')||url.endsWith('.jpeg')?'image/jpeg':'application/octet-stream'}
+async function getBlob(url){
+ const mime=fileMime(url);
+ if(typeof EMBED!=='undefined'&&EMBED[url])return b64ToBlob(EMBED[url],mime);
+ const r=await fetch(url);if(!r.ok)throw new Error('HTTP '+r.status);return r.blob();
+}
+/* 真正落盘：优先用 File System Access API 弹「另存为」对话框——用户亲自选位置=用户手势，
+   不受 iframe 自动下载拦截；不支持时回退到 <a download>。 */
 async function save(url,btn){
  const name=decodeURIComponent(url.split('/').pop());
+ const mime=fileMime(url);
  if(btn)btn.classList.add('busy');
- toast(t('正在准备下载…','Preparing download…'));
+ toast(t('正在准备 '+name+'…','Preparing '+name+'…'));
  try{
-  let blob=null;
-  /* 首选：页面内嵌数据（任何环境都可用，不依赖服务器） */
-  if(typeof EMBED!=='undefined'&&EMBED[url]){
-   const mime=url.endsWith('.zip')?'application/zip':'application/pdf';
-   blob=b64ToBlob(EMBED[url],mime);
-  }else{
-   const r=await fetch(url);
-   if(!r.ok)throw new Error('HTTP '+r.status);
-   blob=await r.blob();
+  const blob=await getBlob(url);
+  let saved=false;
+  /* 首选：原生「另存为」窗口（绕过预览面板对自动下载的拦截） */
+  if(typeof window.showSaveFilePicker==='function'){
+   try{
+    const ext=name.split('.').pop().toLowerCase();
+    const handle=await window.showSaveFilePicker({
+     suggestedName:name,
+     types:[{description:ext.toUpperCase()+' file',accept:{[mime]:['.'+ext]}}]
+    });
+    const w=await handle.createWritable();await w.write(blob);await w.close();saved=true;
+    toast(t('✅ 已保存 '+name+' 到您选择的位置','✅ Saved '+name+' to your chosen location'));
+   }catch(e){
+    if(e&&e.name==='AbortError'){toast(t('已取消保存','Save cancelled'));return}
+    /* 权限/不支持 → 继续回退 */
+   }
   }
-  trig(blob,name);
-  toast(t('✅ 已下载 '+name+'，请查看「下载」文件夹','✅ Saved '+name+' — check your Downloads folder'));
+  if(!saved){
+   trig(blob,name);
+   toast(t('已触发下载 '+name+'，请查看「下载」文件夹；若未出现请点「新窗口保存」','Download started: '+name+' — check Downloads; if not, use "Open in new tab"'));
+  }
  }catch(e){
   const a=document.createElement('a');a.href=url;a.download=name;
   document.body.appendChild(a);a.click();a.remove();
   if(IN_IFRAME)openTab(url);
-  toast(t('已用备用方式下载 '+name,'Fallback download started: '+name));
+  toast(t('已用备用方式打开 '+name,'Fallback opened: '+name));
  }finally{if(btn)btn.classList.remove('busy')}
 }
 function bindDl(){
  document.querySelectorAll('.dl-btn').forEach(el=>{
   el.onclick=e=>{e.preventDefault();save(el.getAttribute('href'),el)};
  });
+ /* 图案/样机图片下载在下方初始化区一次性绑定（事件委托，重渲染后仍有效） */
  /* 备用链接：用内嵌数据开新窗口（iframe里target=_blank可能被禁，改用window.open+document.write） */
  document.querySelectorAll('.dl-alt').forEach(el=>{
   el.onclick=e=>{
@@ -502,10 +618,41 @@ function bindDl(){
 }
 document.getElementById('dlAll').onclick=e=>save(ZIP,e.currentTarget);
 
+/* ===== 悬浮助手开关 ===== */
+const assistEl=document.getElementById('assist'),fabEl=document.getElementById('fab');
+function openAssist(on){
+ assistEl.classList.toggle('on',on);
+ fabEl.classList.toggle('hide',on);
+ if(on){setTimeout(()=>document.getElementById('inp').focus(),260)}
+}
+document.getElementById('navChat').onclick=()=>openAssist(true);
+fabEl.onclick=()=>openAssist(true);
+document.getElementById('assistClose').onclick=()=>openAssist(false);
+addEventListener('keydown',e=>{if(e.key==='Escape')openAssist(false)});
+
+/* ===== 导航高亮 + 回顶按钮 ===== */
+const navlinks=[...document.querySelectorAll('.topnav a.navlink[href^="#"]')];
+const secIds=['sec-sets','sec-3d','sec-spec','sec-src'];
+const secEls=secIds.map(id=>document.getElementById(id)).filter(Boolean);
+function navSpy(){
+ const y=scrollY+90;let cur=secEls[0];
+ for(const s of secEls){if(s.offsetTop<=y)cur=s}
+ /* 下载区与规格区并排，滚到下载卡时高亮同一个导航项 */
+ navlinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur.id));
+ document.getElementById('backtop').classList.toggle('on',scrollY>500);
+}
+addEventListener('scroll',navSpy,{passive:true});
+document.getElementById('backtop').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+
 /* ===== 初始化 ===== */
+/* 图片下载：一次性事件委托（覆盖图案卡/样机图，语言切换重渲染后仍有效） */
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-dl]');if(b){e.preventDefault();save(b.dataset.dl,b)}
+});
 renderSets();renderDl();renderTasks();render3D();renderMocks();
 document.getElementById('inp').placeholder='输入问题，如：冰箱贴出血多少？';
 reply('welcome');
+navSpy();
 </script>
 </body>
 </html>

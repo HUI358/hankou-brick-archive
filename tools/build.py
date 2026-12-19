@@ -36,12 +36,10 @@ def copytree_merge(src, dst):
 
 
 def main():
-    # 1) 复制源码与素材
-    if os.path.isdir(DIST):
-        shutil.rmtree(DIST)
-    os.makedirs(DIST)
+    # 1) 复制源码与素材（增量覆盖，不做整目录删除，避免触发安全删除策略）
+    os.makedirs(DIST, exist_ok=True)
     shutil.copy2(os.path.join(SRC, 'index.html'), os.path.join(DIST, 'index.html'))
-    os.makedirs(os.path.join(DIST, 'mobile3d'))
+    os.makedirs(os.path.join(DIST, 'mobile3d'), exist_ok=True)
     shutil.copy2(os.path.join(SRC, 'mobile3d.html'),
                  os.path.join(DIST, 'mobile3d', 'index.html'))
     # 图案：assets/sets/名称.png → dist/sets/名称/名称.png（与页面路径约定一致）
