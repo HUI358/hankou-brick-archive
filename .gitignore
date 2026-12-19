@@ -1,0 +1,10 @@
+# 构建产物（含27MB内嵌PDF的index.html，超出GitHub友好体积；clone后运行 python tools/build.py 即可生成）
+dist/
+
+# Python
+__pycache__/
+*.pyc
+
+# 系统文件
+.DS_Store
+Thumbs.db

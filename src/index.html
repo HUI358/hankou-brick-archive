@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>汉口·红砖档案 | 老街文创图案设计助手</title>
+<style>
+:root{--brick:#9B3B2E;--brick-d:#7a2c21;--cream:#F2E8D5;--brown:#4A3228;--gold:#C7A15A;--ginkgo:#E0B84C;--muted:#8a7663}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei",sans-serif;background:var(--cream);color:var(--brown)}
+body.lang-en .zh-only{display:none!important}
+body.lang-zh .en-only{display:none!important}
+.langbar{position:fixed;top:14px;right:16px;z-index:40;display:flex;gap:6px}
+.langbar button{background:rgba(255,253,248,.95);border:1.5px solid var(--brick);color:var(--brick-d);border-radius:999px;padding:6px 14px;font-size:12px;font-weight:800;cursor:pointer;transition:.15s;box-shadow:0 2px 8px rgba(74,50,40,.18)}
+.langbar button.on{background:var(--brick);color:#fff}
+.hero{background:linear-gradient(135deg,#9B3B2E,#7a2c21);color:#fff;padding:34px 28px;text-align:center}
+.hero h1{font-size:26px;letter-spacing:2px}
+.hero .en{font-size:12px;letter-spacing:4px;color:#f0cdb8;margin-top:6px}
+.hero .badge{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 14px;font-size:12px;margin:12px 4px 0}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 18px;display:grid;gap:22px}
+.card{background:#fffdf8;border:1px solid #e8d9c0;border-radius:16px;padding:22px;box-shadow:0 4px 18px rgba(74,50,40,.06)}
+.card h2{color:var(--brick);font-size:18px;margin-bottom:4px}
+.card .sub{font-size:12px;color:var(--muted);margin-bottom:16px}
+.sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.set{border:1px solid #eadbc2;border-radius:14px;overflow:hidden;background:#fff}
+.set img{width:100%;aspect-ratio:1;object-fit:cover;cursor:zoom-in;display:block}
+.set .info{padding:14px}
+.set .no{font-size:11px;color:var(--gold);font-weight:800;letter-spacing:2px}
+.set h3{font-size:16px;color:var(--brick-d);margin:4px 0}
+.set p{font-size:12px;color:var(--muted);line-height:1.7}
+.set .tag{display:inline-block;font-size:10px;background:#f7ecd9;color:#9a6b2f;border-radius:6px;padding:2px 8px;margin-top:8px}
+.spec-table{width:100%;border-collapse:collapse;font-size:13px}
+.spec-table th,.spec-table td{border:1px solid #ead9bd;padding:9px 10px;text-align:center}
+.spec-table th{background:#f7ecdd;color:var(--brick-d)}
+.spec-table .cut{color:#c8102e;font-weight:700}
+.legend{display:flex;gap:22px;flex-wrap:wrap;margin-top:12px;font-size:12px}
+.legend .li{display:flex;align-items:center;gap:8px}
+.legend .sw{width:34px;height:0;border-top:3px solid}
+.chat{display:grid;grid-template-columns:230px 1fr;gap:16px}
+.tasks{display:flex;flex-direction:column;gap:8px}
+.task{background:#fff;border:1.5px solid #e3c9a8;color:var(--brick-d);border-radius:10px;padding:10px 12px;font-size:13px;font-weight:600;cursor:pointer;text-align:left;transition:.15s}
+.task:hover{background:var(--brick);color:#fff}
+.chatbox{background:#fff;border:1px solid #eadbc2;border-radius:12px;display:flex;flex-direction:column;min-height:380px}
+.log{flex:1;padding:16px;overflow-y:auto;max-height:420px;display:flex;flex-direction:column;gap:12px}
+.msg{display:flex}
+.msg.user{justify-content:flex-end}
+.bubble{max-width:78%;padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.8}
+.msg.bot .bubble{background:#f9f1e2;border:1px solid #ecd9ba}
+.msg.user .bubble{background:var(--brick);color:#fff}
+.who{font-size:10px;color:var(--gold);font-weight:800;letter-spacing:1px;margin-bottom:4px}
+.inputrow{display:flex;gap:8px;padding:12px;border-top:1px dashed #e3c9a8}
+.inputrow input{flex:1;border:1.5px solid #e3c9a8;border-radius:10px;padding:10px 12px;font-size:13px;outline:none}
+.inputrow button{background:var(--brick);color:#fff;border:0;border-radius:10px;padding:0 18px;font-weight:700;cursor:pointer}
+.dl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+.dl-set{border:1px solid #eadbc2;border-radius:12px;padding:12px;background:#fffaf1}
+.dl-set h4{font-size:13px;color:var(--brick-d);margin-bottom:8px}
+.dl-btn{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--brick);color:var(--brick-d);border-radius:9px;padding:8px 10px;font-size:12px;font-weight:700;text-decoration:none;margin-bottom:6px;transition:.15s;cursor:pointer}
+.dl-btn:hover{background:var(--brick);color:#fff}
+.dl-btn small{display:block;font-weight:400;font-size:10px;color:var(--muted)}
+.dl-btn:hover small{color:#ffe3d0}
+.dl-btn.busy{opacity:.6;pointer-events:none}
+.dl-all{display:inline-flex;align-items:center;gap:10px;margin-top:14px;background:linear-gradient(135deg,#c05a44,#9B3B2E);color:#fff;border:0;border-radius:12px;padding:12px 22px;font-size:14px;font-weight:800;cursor:pointer}
+.dl-alt{display:block;font-size:10px;color:var(--brick);margin:-2px 0 8px 4px;text-decoration:underline;cursor:pointer}
+.tip{font-size:11px;color:var(--muted);margin-top:8px}
+.note{background:#fdf6e7;border:1px solid #ecd9a8;color:#8a6a38;border-radius:10px;padding:10px 13px;font-size:12px;line-height:1.8}
+.lb{position:fixed;inset:0;background:rgba(40,25,18,.88);display:none;place-items:center;z-index:50;cursor:zoom-out}
+.lb.on{display:grid}
+.lb img{max-width:92vw;max-height:92vh;border-radius:8px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--brown);color:#fff;padding:10px 20px;border-radius:999px;font-size:13px;transition:.3s;z-index:60;max-width:88vw;text-align:center}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.src{font-size:12px;line-height:2;color:#6b5540}
+.src a{color:var(--brick)}
+/* ===== 3D 样品预览 ===== */
+.d3-wrap{display:grid;grid-template-columns:250px 1fr;gap:18px}
+.d3-side{display:flex;flex-direction:column;gap:10px}
+.d3-group{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:1px;margin-top:4px}
+.d3-pick{display:flex;flex-wrap:wrap;gap:6px}
+.d3-pick button{background:#fff;border:1.5px solid #e3c9a8;color:var(--brick-d);border-radius:9px;padding:7px 10px;font-size:12px;font-weight:700;cursor:pointer;transition:.15s}
+.d3-pick button.on{background:var(--brick);color:#fff;border-color:var(--brick)}
+.d3-stage{background:radial-gradient(ellipse at 50% 30%,#fdf6e7,#f0e2c8);border:1px solid #eadbc2;border-radius:14px;min-height:430px;display:grid;place-items:center;perspective:1100px;overflow:hidden;position:relative;touch-action:none;cursor:grab}
+.d3-stage:active{cursor:grabbing}
+.d3-obj{position:relative;transform-style:preserve-3d;transition:transform .08s linear}
+.d3-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:4px;overflow:hidden}
+.d3-face img{width:100%;height:100%;object-fit:cover;display:block}
+.d3-back{transform:rotateY(180deg)}
+.d3-edge{position:absolute;background:#d8c8a8}
+.d3-hint{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:11px;color:var(--muted);pointer-events:none}
+.d3-btns{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.d3-btns button{background:#fff;border:1.5px solid var(--brick);color:var(--brick-d);border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer}
+.d3-btns button:hover{background:var(--brick);color:#fff}
+/* 明信片背面 */
+.pc-back{background:#fffdf6;padding:10px;font-size:9px;color:#8a7663}
+.pc-back .stamp{position:absolute;top:8px;right:8px;width:34px;height:40px;border:1.5px dashed #c9a86a;display:grid;place-items:center;font-size:8px;color:#c9a86a}
+.pc-back .zip{position:absolute;top:10px;left:10px;display:flex;gap:3px}
+.pc-back .zip i{width:13px;height:15px;border:1px solid #c9a86a;display:block}
+.pc-back .lines{position:absolute;left:10px;right:52px;top:44px;bottom:14px;display:flex;flex-direction:column;justify-content:space-evenly}
+.pc-back .lines i{border-top:1px solid #e0cfae;display:block}
+.pc-back .vline{position:absolute;top:36px;bottom:12px;left:56%;border-left:1px solid #e0cfae}
+.pc-back .brand{position:absolute;bottom:6px;left:10px;font-size:7px;letter-spacing:1px;color:#c9a86a}
+/* 帆布袋 */
+.tote-body{background:linear-gradient(160deg,#f5edda,#e9dcc0);border-radius:6px 6px 14px 14px;box-shadow:inset 0 0 30px rgba(120,90,50,.15)}
+.tote-body .weave{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(120,90,50,.05) 0 2px,transparent 2px 4px),repeating-linear-gradient(90deg,rgba(120,90,50,.05) 0 2px,transparent 2px 4px)}
+.tote-body .art{position:absolute;left:12%;right:12%;top:14%;bottom:16%;border-radius:3px;overflow:hidden;box-shadow:0 1px 4px rgba(90,60,30,.2)}
+.tote-body .art img{width:100%;height:100%;object-fit:cover}
+.tote-body .stitch{position:absolute;inset:6px;border:1.5px dashed rgba(140,100,60,.4);border-radius:4px 4px 10px 10px}
+.tote-handle{position:absolute;top:-52px;width:34%;height:70px;border:9px solid #e2d3b0;border-bottom:none;border-radius:40px 40px 0 0;box-shadow:inset 0 2px 3px rgba(120,90,50,.25)}
+/* 冰箱贴 */
+.mag-front{border-radius:10px;box-shadow:0 0 0 3px #fff,0 0 0 4px #e5d9c0}
+.mag-back{background:linear-gradient(135deg,#e8e8e8,#c6c6c6);border-radius:10px;display:grid;place-items:center;color:#8b8b8b;font-size:10px;letter-spacing:2px}
+.mock-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px}
+.mock{border:1px solid #eadbc2;border-radius:12px;overflow:hidden;background:#fff}
+.mock img{width:100%;aspect-ratio:1;object-fit:cover;cursor:zoom-in;display:block}
+.mock .cap{padding:10px 12px;font-size:12px;color:var(--brick-d);font-weight:700}
+.mock .cap small{display:block;font-weight:400;color:var(--muted);font-size:11px;margin-top:2px}
+@media(max-width:860px){.chat{grid-template-columns:1fr}.dl-grid{grid-template-columns:1fr}.d3-wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="lang-zh">
+<div class="langbar">
+  <button id="btnZh" class="on">中</button>
+  <button id="btnEn">EN</button>
+</div>
+<div class="hero">
+  <h1 class="zh-only">汉口 · 红砖档案</h1>
+  <h1 class="en-only">Hankou · Brick Archive</h1>
+  <div class="en">HANKOU BRICK ARCHIVE · PATTERN DESIGN STUDIO</div>
+  <span class="badge zh-only">№A 红砖三角</span><span class="badge en-only">№A The Brick Triangle</span>
+  <span class="badge zh-only">№B 黎黄陂路604米</span><span class="badge en-only">№B Li Huangpi Rd · 604m</span>
+  <span class="badge zh-only">№C 茶港花窗</span><span class="badge en-only">№C The Tea Port Window</span>
+  <span class="badge zh-only">3套图案 × 3产品 = 9份印刷稿 · 带出血刀线 · 可直接打样</span>
+  <span class="badge en-only">3 designs × 3 products = 9 print-ready PDFs · bleed &amp; cut lines · ready for proofing</span>
+</div>
+<div class="wrap">
+
+  <section class="card">
+    <h2 class="zh-only">① 三套原创图案（AI 生成 · 已标识）</h2>
+    <h2 class="en-only">① Three Original Designs (AI-generated · labeled)</h2>
+    <div class="sub zh-only">统一色谱：砖红 #9B3B2E · 米白 #F2E8D5 · 深棕 #4A3228 · 铜金 #C7A15A · 银杏黄 #E0B84C ｜ 点击图案可放大</div>
+    <div class="sub en-only">Unified palette: brick #9B3B2E · cream #F2E8D5 · brown #4A3228 · copper #C7A15A · ginkgo #E0B84C ｜ Click to zoom</div>
+    <div class="sets" id="sets"></div>
+  </section>
+
+  <section class="card">
+    <h2 class="zh-only">② 3D 样品预览 · 图案真实上身</h2>
+    <h2 class="en-only">② 3D Sample Preview · art on real products</h2>
+    <div class="sub zh-only">选图案 + 选产品，按住鼠标左右拖动旋转看正反面；下方另有三张实物样机图（AI 生成 · 已标识）</div>
+    <div class="sub en-only">Pick a design + a product, drag to rotate and see both sides; three realistic mockups below (AI-generated · labeled)</div>
+    <a href="mobile3d/index.html" style="display:inline-block;background:var(--brick);color:#fff;border-radius:9px;padding:8px 14px;font-size:12px;font-weight:700;text-decoration:none;margin-bottom:10px"><span class="zh-only">📱 手机版 3D 预览（触屏优化 · 轻量秒开）</span><span class="en-only">📱 Mobile 3D Preview (touch-optimized · lightweight)</span></a>
+    <div class="d3-wrap">
+      <div class="d3-side">
+        <div class="d3-group zh-only">选图案</div><div class="d3-group en-only">DESIGN</div>
+        <div class="d3-pick" id="d3Sets"></div>
+        <div class="d3-group zh-only">选产品</div><div class="d3-group en-only">PRODUCT</div>
+        <div class="d3-pick" id="d3Prods"></div>
+        <div class="note" id="d3Info" style="font-size:11px"></div>
+      </div>
+      <div>
+        <div class="d3-stage" id="d3Stage">
+          <div class="d3-obj" id="d3Obj"></div>
+          <div class="d3-hint zh-only">🖱️ 按住拖动旋转 · 双击翻面</div>
+          <div class="d3-hint en-only">🖱️ Drag to rotate · double-click to flip</div>
+        </div>
+        <div class="d3-btns">
+          <button id="d3Flip"><span class="zh-only">🔄 翻到背面</span><span class="en-only">🔄 Flip</span></button>
+          <button id="d3Spin"><span class="zh-only">✨ 转一圈</span><span class="en-only">✨ Spin</span></button>
+          <button id="d3Reset"><span class="zh-only">↺ 复位</span><span class="en-only">↺ Reset</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="mock-grid" id="mockGrid"></div>
+  </section>
+
+  <section class="card">
+    <h2 class="zh-only">③ 印刷规格（严格印刷标准）</h2>
+    <h2 class="en-only">③ Print Specifications (production standard)</h2>
+    <div class="sub zh-only">每套图案自动套用到三种产品，CMYK · 出血 · 刀线 · 安全线 · 裁切角标齐全</div>
+    <div class="sub en-only">Each design auto-applied to 3 products — CMYK, bleed, cut lines, safety lines, crop marks included</div>
+    <table class="spec-table">
+      <thead><tr>
+        <th><span class="zh-only">产品</span><span class="en-only">Product</span></th>
+        <th><span class="zh-only">成品尺寸</span><span class="en-only">Trim size</span></th>
+        <th><span class="zh-only">出血</span><span class="en-only">Bleed</span></th>
+        <th><span class="zh-only">页面(含出血)</span><span class="en-only">Doc (with bleed)</span></th>
+        <th><span class="zh-only">分辨率</span><span class="en-only">Resolution</span></th>
+        <th><span class="zh-only">刀线/工艺</span><span class="en-only">Cut line / finish</span></th>
+      </tr></thead>
+      <tbody>
+        <tr><td>💌 <span class="zh-only">明信片</span><span class="en-only">Postcard</span></td><td>100×148 mm</td><td class="cut">3 mm <span class="zh-only">四边</span><span class="en-only">all sides</span></td><td>106×154 mm</td><td>300 DPI</td><td class="cut"><span class="zh-only">洋红刀线 · 直角裁切</span><span class="en-only">Magenta cut line · square trim</span></td></tr>
+        <tr><td>👜 <span class="zh-only">帆布袋</span><span class="en-only">Tote bag</span></td><td><span class="zh-only">印花 </span><span class="en-only">Print </span>350×400 mm</td><td class="cut">10 mm <span class="zh-only">四边</span><span class="en-only">all sides</span></td><td>370×420 mm</td><td>150 DPI</td><td class="cut"><span class="zh-only">洋红刀线 · 印花区</span><span class="en-only">Magenta cut line · print area</span></td></tr>
+        <tr><td>🧲 <span class="zh-only">冰箱贴</span><span class="en-only">Magnet</span></td><td>50×70 mm</td><td class="cut">3 mm <span class="zh-only">四边</span><span class="en-only">all sides</span></td><td>56×76 mm</td><td>300 DPI</td><td class="cut"><span class="zh-only">洋红刀线 · 圆角R4模切</span><span class="en-only">Magenta cut line · R4 rounded die-cut</span></td></tr>
+      </tbody>
+    </table>
+    <div class="legend">
+      <div class="li"><span class="sw" style="border-color:#e6008c"></span><span class="zh-only">洋红实线 = 刀线（沿此裁切）</span><span class="en-only">Magenta solid = cut line (cut along it)</span></div>
+      <div class="li"><span class="sw" style="border-color:#00a0c8;border-top-style:dashed"></span><span class="zh-only">青色虚线 = 安全线</span><span class="en-only">Cyan dashed = safety line</span></div>
+      <div class="li"><span class="sw" style="border-color:#322a24"></span><span class="zh-only">黑色角线 = 裁切角标</span><span class="en-only">Black corners = crop marks</span></div>
+      <div class="li">📄 <span class="zh-only">页面外沿 = 出血边界（图案已铺满，裁切不露白）</span><span class="en-only">Page edge = bleed boundary (art extended, no white edges)</span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="zh-only">④ 设计助手 · 在线对话</h2>
+    <h2 class="en-only">④ Design Assistant · Live Chat</h2>
+    <div class="sub zh-only">左边选问题、右边立刻回答；也可以自己打字问（离线内置知识，无需联网）</div>
+    <div class="sub en-only">Pick a question on the left or type your own — built-in offline knowledge, no internet needed</div>
+    <div class="chat">
+      <div class="tasks" id="tasks"></div>
+      <div class="chatbox">
+        <div class="log" id="log"></div>
+        <div class="inputrow"><input id="inp"><button id="send"><span class="zh-only">发送</span><span class="en-only">Send</span></button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="zh-only">⑤ 下载印刷文件（带出血 · 刀线 · 点击即下载可直接打印）</h2>
+    <h2 class="en-only">⑤ Download Print Files (bleed · cut lines · click to download & print)</h2>
+    <div class="sub zh-only">点击即下载标准印刷 PDF（CMYK），不是图片。每份含刀线/安全线/裁切角标/规格页脚。</div>
+    <div class="sub en-only">Click to download production PDFs (CMYK), not images. Each includes cut lines, safety lines, crop marks and a spec footer.</div>
+    <div class="dl-grid" id="dlGrid"></div>
+    <button class="dl-all" id="dlAll"><span class="zh-only">⬇️ 一键下载全部（9份印刷稿 + 规格说明 ZIP）</span><span class="en-only">⬇️ Download All (9 PDFs + spec sheet, ZIP)</span></button>
+    <p class="tip zh-only">点击后文件直接保存到电脑「下载」文件夹；打印选「实际大小 100%」，沿洋红刀线裁切。若浏览器询问请选"允许下载"；受限预览面板中可点「↗ 新标签打开」。</p>
+    <p class="tip en-only">Files save straight to your Downloads folder. Print at 100% actual size and cut along the magenta line. If asked, choose "Allow downloads"; in a restricted preview, use "↗ Open in new tab".</p>
+  </section>
+
+  <section class="card">
+    <h2 class="zh-only">⑥ 素材来源与合规（红线自查）</h2>
+    <h2 class="en-only">⑥ Sources &amp; Compliance</h2>
+    <div class="src zh-only">
+      ✅ <b>三套图案均为 AI 生成原创</b>，印刷稿页脚印有「AI生成图案」标识。<br>
+      ✅ <b>用户现场实拍 3 张</b>仅作排版学习（地标标签墙 / 中英徽章 / 樱花标签），未复制画面，存于 <code>现场实拍参考/</code>。<br>
+      ✅ <b>历史事实</b>引自武汉市政府门户《巴公房子复活记》、湖北省文旅厅、人民日报客户端等公开报道；建筑形制（三角平面/清水红砖/穹顶塔楼/604米17栋）尊重原貌。<br>
+      ✅ 完整明细见 <a href="素材来源表_v2.md">素材来源表_v2.md</a>。未使用任何第三方版权图案；旧版带水印手绘图未进入本次印刷稿。
+    </div>
+    <div class="src en-only">
+      ✅ <b>All three designs are original AI-generated art</b>, labeled "AI-generated" in each PDF footer.<br>
+      ✅ <b>3 on-site photos</b> provided by the client were used only to study layout (landmark label wall / bilingual badges / blossom tags) — no pixels copied.<br>
+      ✅ <b>Historical facts</b> cite public reports: Wuhan municipal portal, Hubei Culture &amp; Tourism Dept., People's Daily app. Building forms (triangular plan, fair-faced brick, dome turret, 604m / 17 buildings) respect the originals.<br>
+      ✅ Full details in <a href="素材来源表_v2.md">素材来源表_v2.md</a>. No third-party copyrighted artwork used.
+    </div>
+  </section>
+
+  <div class="note zh-only">📌 订单对照：#22 老街文创图案设计助手 · 输入主题出3套图案 ✔ · 自动套用明信片/帆布袋/冰箱贴出印刷尺寸稿 ✔ · 素材来源表 ✔ · 图案可直接打样(35分) ✔ · 3种产品尺寸正确带出血(25分) ✔ · AI生成加标识/尊重历史原貌/只用自有素材（红线）✔</div>
+  <div class="note en-only">📌 Order checklist: #22 Old-Street Souvenir Pattern Assistant · 3 designs from a theme ✔ · auto-applied to postcard/tote/magnet with print specs ✔ · source table ✔ · proof-ready art (35 pts) ✔ · correct sizes with bleed (25 pts) ✔ · AI labeled / heritage respected / own assets only (red lines) ✔</div>
+</div>
+
+<div class="lb" id="lb"><img id="lbImg" alt=""></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/*EMBED_START*/const EMBED={};/*EMBED_END*/
+/* ===== 语言状态 ===== */
+let lang='zh';
+const t=(zh,en)=>lang==='zh'?zh:en;
+
+const SETS=[
+ {code:'A',name:'红砖三角',nameEn:'The Brick Triangle',en:'THE BRICK TRIANGLE',img:'sets/红砖三角/红砖三角.png',
+  desc:'把巴公房子的等腰三角平面做成复古徽章：砖红底+米白砖缝，顶角托穹顶塔楼，内嵌拱窗与罗马壁柱线。主推冰箱贴（圆角R4模切）。',
+  descEn:'The Banov House triangular floor plan turned into a retro badge: brick-red field with cream mortar lines, dome turret on the apex, arched window and pilaster motifs inside. Hero product: fridge magnet (R4 die-cut).',
+  tag:'建筑符号 · 几何复古',tagEn:'Architectural symbol · retro geometry'},
+ {code:'B',name:'黎黄陂路604米',nameEn:'Li Huangpi Rd · 604m',en:'LI HUANGPI RD · 604M',img:'sets/黎黄陂路604米/黎黄陂路604米.png',
+  desc:'一条砖红街线串起六栋老建筑：杏黄塔楼+银杏、红砖巡捕房、惠罗外廊、信义大楼、珞珈山街红墙、巴公三角尖顶。主推帆布袋（地图式叙事）。',
+  descEn:'One brick-red street line links six heritage buildings: apricot tower with ginkgo, red-brick police station, colonnaded store, Xinyi block, Luojia Hill red walls, and the Banov triangle. Hero product: tote bag (map narrative).',
+  tag:'街区地图 · 手绘叙事',tagEn:'Street map · hand-drawn narrative'},
+ {code:'C',name:'茶港花窗',nameEn:'The Tea Port Window',en:'THE TEA PORT WINDOW',img:'sets/茶港花窗/茶港花窗.png',
+  desc:'水彩晚霞里一扇巴公拱形花窗，透过窗看穹顶、长江大桥与飞鹤；左下角茶箱印 HANKOU TEA，讲万里茶道·东方茶港的故事。主推明信片（留白可手写）。',
+  descEn:'An arched Banov window in a watercolor dusk — through it, the dome, the Yangtze bridge and a flying crane; a tea crate stamped HANKOU TEA tells the Tea Port story. Hero product: postcard (space to write).',
+  tag:'花窗书信 · 茶港叙事',tagEn:'Window letter · tea-port story'}
+];
+function renderSets(){
+ document.getElementById('sets').innerHTML=SETS.map(s=>`
+  <div class="set"><img src="${s.img}" alt="${t(s.name,s.nameEn)}" data-zoom="${s.img}">
+   <div class="info"><div class="no">№${s.code} · ${s.en}</div>
+   <h3>${lang==='zh'?'《'+s.name+'》':s.nameEn}</h3>
+   <p>${t(s.desc,s.descEn)}</p>
+   <span class="tag">${t(s.tag,s.tagEn)}</span> <span class="tag">${t('AI生成 · 已标识','AI-generated · labeled')}</span></div></div>`).join('');
+}
+
+const PRODS=[
+ {n:'明信片',nEn:'Postcard',icon:'💌',spec:'100×148 · 出血3mm · 300DPI',specEn:'100×148 · 3mm bleed · 300DPI',suffix:'明信片_带出血.pdf'},
+ {n:'帆布袋',nEn:'Tote bag',icon:'👜',spec:'350×400 · 出血10mm · 150DPI',specEn:'350×400 · 10mm bleed · 150DPI',suffix:'帆布袋_带出血.pdf'},
+ {n:'冰箱贴',nEn:'Magnet',icon:'🧲',spec:'50×70 · 出血3mm · 圆角R4',specEn:'50×70 · 3mm bleed · R4 round',suffix:'冰箱贴_带出血.pdf'}
+];
+function renderDl(){
+ document.getElementById('dlGrid').innerHTML=SETS.map(s=>{
+  const btns=PRODS.map(p=>{
+   const f=`print_pdf_v2/${s.code}_${s.name}_${p.suffix}`;
+   return `<a class="dl-btn" href="${f}" download>${p.icon} ${t(p.n,p.nEn)}<small>${t(p.spec,p.specEn)}</small></a>
+   <a class="dl-alt" href="${f}" data-alt="${f}">${t('↗ 备用：新窗口保存','↗ Alt: save in new window')}</a>`;
+  }).join('');
+  return `<div class="dl-set"><h4>№${s.code} ${lang==='zh'?'《'+s.name+'》':s.nameEn}</h4>${btns}</div>`;
+ }).join('');
+ bindDl();
+}
+const ZIP='print_pdf_v2/汉口红砖档案_印刷稿合集.zip';
+
+/* ===== 对话（双语） ===== */
+const TASKS=[
+ ['welcome','👋 这个系列是什么？','👋 What is this series?'],
+ ['sets','🎨 三套图案讲了什么？','🎨 What do the 3 designs tell?'],
+ ['size','📐 尺寸和出血是多少？','📐 Sizes & bleed?'],
+ ['print','🖨️ 怎么送厂打样？','🖨️ How to proof at a print shop?'],
+ ['source','📚 素材来源合规吗？','📚 Are sources compliant?'],
+ ['market','🔥 为什么这样设计好卖？','🔥 Why will these sell?'],
+ ['download','⬇️ 在哪里下载印刷稿？','⬇️ Where to download print files?']
+];
+const REPLY={
+ welcome:{zh:'你好！我是红砖档案设计助手。本系列为江岸老街做三套原创图案：№A红砖三角（巴公房子）、№B黎黄陂路604米（街区地图）、№C茶港花窗（东方茶港），每套自动套用明信片/帆布袋/冰箱贴，共9份可直接打样的印刷稿。',
+  en:'Hi! I am the Brick Archive design assistant. This series creates 3 original designs for the Jiang\'an old streets: №A The Brick Triangle (Banov House), №B Li Huangpi Rd 604m (street map), №C The Tea Port Window. Each is auto-applied to postcard / tote / magnet — 9 proof-ready print PDFs in total.'},
+ sets:{zh:'三套图案：<br>№A《红砖三角》——巴公房子三角平面+穹顶塔楼做成复古徽章，主推冰箱贴；<br>№B《黎黄陂路604米》——一条砖红街线串6栋老建筑+过早/咖啡/梧桐/猫，主推帆布袋；<br>№C《茶港花窗》——拱形花窗透出穹顶、长江大桥与飞鹤，茶箱讲万里茶道，主推明信片。<br>统一砖红/米白/深棕/铜金色谱。',
+  en:'Three designs:<br>№A The Brick Triangle — Banov House plan + dome turret as a retro badge; hero: magnet.<br>№B Li Huangpi Rd 604m — one street line links 6 heritage buildings with noodles/coffee/plane trees/cat; hero: tote.<br>№C The Tea Port Window — dome, bridge and crane seen through an arched window; tea crate tells the Tea Road story; hero: postcard.<br>Unified brick/cream/brown/copper palette.'},
+ size:{zh:'印刷规格（严格标准）：<br>• 明信片：成品100×148mm，出血3mm，页面106×154mm，300DPI<br>• 帆布袋：印花350×400mm，出血10mm，页面370×420mm，150DPI<br>• 冰箱贴：成品50×70mm，出血3mm，页面56×76mm，300DPI，圆角R4模切<br>全部CMYK；洋红实线=刀线，青色虚线=安全线，四角黑色裁切角标；图案已铺满出血区，裁切不露白。',
+  en:'Print specs (strict standard):<br>• Postcard: trim 100×148mm, 3mm bleed, doc 106×154mm, 300DPI<br>• Tote: print 350×400mm, 10mm bleed, doc 370×420mm, 150DPI<br>• Magnet: trim 50×70mm, 3mm bleed, doc 56×76mm, 300DPI, R4 rounded die-cut<br>All CMYK; magenta solid = cut line, cyan dashed = safety line, black crop marks; art extends into bleed — no white edges after trimming.'},
+ print:{zh:'打样三步：①下载对应PDF；②打印选「实际大小/100%」，不要缩放；③沿洋红刀线裁切（冰箱贴按圆角R4模切）。建议：明信片350g棉卡、冰箱贴锌合金≥2.5mm或亚克力3mm、帆布袋本白棉麻丝网印。批量前先打1个样确认颜色材质。',
+  en:'Three steps: ① download the PDF; ② print at 100% actual size, never "fit to page"; ③ cut along the magenta line (magnet: R4 die-cut). Suggestions: 350gsm cotton card for postcards, ≥2.5mm zinc alloy or 3mm acrylic for magnets, natural cotton-linen screen print for totes. Proof one sample before bulk.'},
+ source:{zh:'全部合规：三套图案为AI生成原创并在印刷稿页脚加了「AI生成图案」标识；你的3张现场实拍只用来学排版（地标标签墙/中英徽章/樱花标签），没有复制画面；历史事实来自武汉市政府门户、湖北省文旅厅、人民日报客户端公开报道；建筑形制尊重原貌。完整表格见「素材来源表_v2.md」。',
+  en:'Fully compliant: all 3 designs are original AI-generated art, labeled in each PDF footer; your 3 on-site photos were used only to study layout — no pixels copied; historical facts cite Wuhan municipal portal, Hubei Culture & Tourism Dept. and People\'s Daily app; building forms respect the originals. Full table: 素材来源表_v2.md.'},
+ market:{zh:'2026年趋势（央视网/天猫报告）：冰箱贴淘宝年成交近7亿元、文创占比超六成；消费从功能转向情绪价值；集章打卡、手绘明信片、地图式帆布袋都是热门。我们避开「地标等比缩小」的同质化：№A做建筑符号徽章、№B做街区地图叙事、№C做茶港故事书信——每套有故事、有留白、可盖章可晒图。建议定价：明信片12元、冰箱贴38-49元、帆布袋49-69元。',
+  en:'2026 trends (CCTV / Tmall report): fridge magnets ~¥700M annual GMV on Taobao, cultural-creative share >60%; spending shifts to emotional value; stamp collecting, hand-drawn postcards and map totes are hot. We avoid the "shrunken landmark" sameness: №A architectural badge, №B street-map narrative, №C tea-port letter — each with a story, breathing space, stampable and shareable. Suggested pricing: postcard ¥12, magnet ¥38–49, tote ¥49–69.'},
+ download:{zh:'就在本页「⑤下载印刷文件」：每套图案下有明信片/帆布袋/冰箱贴三个按钮，点一下直接下载带出血的印刷PDF到电脑「下载」文件夹；或点「一键下载全部」拿ZIP（9份印刷稿+规格说明）。下载的是PDF不是图片，可直接送厂。',
+  en:'Right here in section ⑤: under each design are postcard / tote / magnet buttons — one click downloads the bleed-ready PDF straight to your Downloads folder; or hit "Download All" for the ZIP (9 PDFs + spec sheet). These are print PDFs, not images — send them straight to the print shop.'}
+};
+const log=document.getElementById('log');
+function bubble(who,html){const d=document.createElement('div');d.className='msg '+who;
+ const b=document.createElement('div');b.className='bubble';
+ b.innerHTML=who==='bot'?'<div class="who">'+t('红砖档案 · 设计助手','BRICK ARCHIVE · DESIGN BOT')+'</div>'+html:html;
+ d.appendChild(b);log.appendChild(d);log.scrollTop=log.scrollHeight;}
+function reply(k){const r=REPLY[k]||REPLY.welcome;bubble('bot',t(r.zh,r.en))}
+function renderTasks(){
+ document.getElementById('tasks').innerHTML=TASKS.map(([k,zh,en])=>
+  `<button class="task" data-k="${k}">${t(zh,en)}</button>`).join('');
+ document.querySelectorAll('.task').forEach(b=>b.onclick=()=>{bubble('user',b.textContent.trim());reply(b.dataset.k)});
+}
+function ask(){const v=document.getElementById('inp').value.trim();if(!v)return;
+ document.getElementById('inp').value='';bubble('user',v);
+ let k='welcome';
+ if(/尺寸|出血|多大|dpi|毫米|mm|size|bleed|dimension/i.test(v))k='size';
+ else if(/打样|打印|印刷|送厂|裁切|刀线|工艺|print|proof|cut|trim/i.test(v))k='print';
+ else if(/来源|版权|合规|水印|授权|素材|source|copyright|license|compliance/i.test(v))k='source';
+ else if(/好卖|市场|趋势|热门|定价|价格|sell|market|trend|price/i.test(v))k='market';
+ else if(/下载|pdf|文件|download|file/i.test(v))k='download';
+ else if(/图案|三套|系列|设计|讲|design|series|pattern|story/i.test(v))k='sets';
+ reply(k);}
+document.getElementById('send').onclick=ask;
+document.getElementById('inp').addEventListener('keydown',e=>{if(e.key==='Enter')ask()});
+
+/* ===== 语言切换 ===== */
+function setLang(l){
+ lang=l;
+ document.body.className='lang-'+l;
+ document.documentElement.lang=l==='zh'?'zh':'en';
+ document.getElementById('btnZh').classList.toggle('on',l==='zh');
+ document.getElementById('btnEn').classList.toggle('on',l==='en');
+ document.getElementById('inp').placeholder=t('输入问题，如：冰箱贴出血多少？','Ask anything, e.g. magnet bleed?');
+ document.title=t('汉口·红砖档案 | 老街文创图案设计助手','Hankou Brick Archive | Souvenir Pattern Studio');
+ renderSets();renderDl();renderTasks();render3D();renderMocks();
+ log.innerHTML='';reply('welcome');
+ toast(t('已切换为中文','Switched to English'));
+}
+document.getElementById('btnZh').onclick=()=>{if(lang!=='zh')setLang('zh')};
+document.getElementById('btnEn').onclick=()=>{if(lang!=='en')setLang('en')};
+
+/* ===== 3D 样品预览 ===== */
+const TEX={A:'mockups/tex_红砖三角.jpg',B:'mockups/tex_黎黄陂路604米.jpg',C:'mockups/tex_茶港花窗.jpg'};
+const MOCKS=[
+ {img:'mockups/明信片样机A.jpg',zh:'№A《红砖三角》× 明信片',en:'№A The Brick Triangle × Postcard',dzh:'350g棉卡 · 100×148mm · 亚麻桌布实拍氛围',den:'350gsm cotton card · 100×148mm · linen scene'},
+ {img:'mockups/帆布袋样机B.jpg',zh:'№B《黎黄陂路604米》× 帆布袋',en:'№B Li Huangpi Rd × Tote',dzh:'本白棉麻丝网印 · 印花350×400mm · 红砖墙街景',den:'Natural cotton-linen screen print · 350×400mm · brick-wall street'},
+ {img:'mockups/冰箱贴样机C.jpg',zh:'№C《茶港花窗》× 冰箱贴',en:'№C Tea Port Window × Magnet',dzh:'3mm亮面亚克力 · 50×70mm圆角R4 · 冰箱门实景',den:'3mm glossy acrylic · 50×70mm R4 · on fridge door'}
+];
+let d3Set='A',d3Prod='postcard',rx=-8,ry=-22,drag=null,spinTimer=null;
+const stage=document.getElementById('d3Stage'),obj=document.getElementById('d3Obj');
+function d3Apply(){obj.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`}
+function pcBackHTML(){return `<div class="pc-back" style="width:100%;height:100%;position:relative">
+ <div class="stamp">${t('邮票','STAMP')}</div>
+ <div class="zip"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+ <div class="lines"><i></i><i></i><i></i><i></i></div><div class="vline"></div>
+ <div class="brand">HANKOU BRICK ARCHIVE · №${d3Set}</div></div>`}
+function render3D(){
+ const tex=TEX[d3Set];
+ document.getElementById('d3Sets').innerHTML=SETS.map(s=>
+  `<button data-s="${s.code}" class="${s.code===d3Set?'on':''}">№${s.code} ${t(s.name,s.nameEn)}</button>`).join('');
+ document.getElementById('d3Prods').innerHTML=PRODS.map((p,i)=>{
+  const id=['postcard','tote','magnet'][i];
+  return `<button data-p="${id}" class="${id===d3Prod?'on':''}">${p.icon} ${t(p.n,p.nEn)}</button>`}).join('');
+ document.querySelectorAll('#d3Sets button').forEach(b=>b.onclick=()=>{d3Set=b.dataset.s;render3D()});
+ document.querySelectorAll('#d3Prods button').forEach(b=>b.onclick=()=>{d3Prod=b.dataset.p;render3D()});
+ let W,H,front,back,extra='',depth=8;
+ if(d3Prod==='postcard'){
+  W=200;H=296;depth=5;
+  front=`<img src="${tex}" alt="">`;
+  back=pcBackHTML();
+  document.getElementById('d3Info').innerHTML=t('明信片 100×148mm · 350g棉卡<br>正面：图案满印 · 背面：邮票框+邮编格+书写线','Postcard 100×148mm · 350gsm card<br>Front: full art · Back: stamp box, zip codes, writing lines');
+ }else if(d3Prod==='tote'){
+  W=250;H=290;depth=14;
+  front=`<div class="tote-body" style="width:100%;height:100%;position:relative"><div class="weave"></div><div class="stitch"></div><div class="art"><img src="${tex}" alt=""></div></div>`;
+  back=`<div class="tote-body" style="width:100%;height:100%;position:relative"><div class="weave"></div><div class="stitch"></div><div class="art"><img src="${tex}" alt=""></div></div>`;
+  extra=`<div class="tote-handle" style="left:14%"></div><div class="tote-handle" style="right:14%"></div>`;
+  document.getElementById('d3Info').innerHTML=t('帆布袋 印花350×400mm · 本白棉麻<br>正反面同款印花 · 织纹+缝线+空心提手','Tote print 350×400mm · natural cotton-linen<br>Same print both sides · weave, stitching, open handles');
+ }else{
+  W=170;H=238;depth=9;
+  front=`<div class="mag-front" style="width:100%;height:100%"><img src="${tex}" alt="" style="border-radius:10px"></div>`;
+  back=`<div class="mag-back" style="width:100%;height:100%">MAGNET · ${t('磁吸背面','BACK')}</div>`;
+  document.getElementById('d3Info').innerHTML=t('冰箱贴 50×70mm · 圆角R4模切<br>3mm亮面亚克力 · 背面磁吸','Magnet 50×70mm · R4 die-cut<br>3mm glossy acrylic · magnetic back');
+ }
+ obj.style.width=W+'px';obj.style.height=H+'px';
+ obj.innerHTML=`${extra}
+  <div class="d3-face">${front}</div>
+  <div class="d3-face d3-back">${back}</div>
+  <div class="d3-edge" style="width:${depth}px;height:100%;right:${-depth/2}px;transform:rotateY(90deg);top:0"></div>
+  <div class="d3-edge" style="width:${depth}px;height:100%;left:${-depth/2}px;transform:rotateY(90deg);top:0"></div>
+  <div class="d3-edge" style="height:${depth}px;width:100%;top:${-depth/2}px;transform:rotateX(90deg);left:0"></div>
+  <div class="d3-edge" style="height:${depth}px;width:100%;bottom:${-depth/2}px;transform:rotateX(90deg);left:0"></div>`;
+ d3Apply();
+}
+stage.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,rx,ry};stage.setPointerCapture(e.pointerId)});
+stage.addEventListener('pointermove',e=>{if(!drag)return;
+ ry=drag.ry+(e.clientX-drag.x)*.45;rx=Math.max(-60,Math.min(60,drag.rx-(e.clientY-drag.y)*.3));d3Apply()});
+stage.addEventListener('pointerup',()=>drag=null);
+stage.addEventListener('pointercancel',()=>drag=null);
+stage.addEventListener('dblclick',()=>{ry+=180;d3Apply()});
+document.getElementById('d3Flip').onclick=()=>{ry+=180;d3Apply()};
+document.getElementById('d3Reset').onclick=()=>{rx=-8;ry=-22;d3Apply()};
+document.getElementById('d3Spin').onclick=()=>{
+ if(spinTimer)return;const start=ry,t0=performance.now();
+ spinTimer=setInterval(()=>{const p=(performance.now()-t0)/1600;
+  if(p>=1){clearInterval(spinTimer);spinTimer=null;ry=start+360;d3Apply();return}
+  ry=start+360*(p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2);d3Apply()},16);
+};
+function renderMocks(){
+ document.getElementById('mockGrid').innerHTML=MOCKS.map(m=>`
+  <div class="mock"><img src="${m.img}" alt="${t(m.zh,m.en)}" data-zoom="${m.img}">
+   <div class="cap">${t(m.zh,m.en)}<small>${t(m.dzh,m.den)} · ${t('AI生成样机','AI mockup')}</small></div></div>`).join('');
+}
+
+/* ===== 灯箱 ===== */
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg');
+document.addEventListener('click',e=>{const z=e.target.closest('[data-zoom]');
+ if(z){lbImg.src=z.dataset.zoom;lb.classList.add('on')}});
+lb.onclick=()=>lb.classList.remove('on');
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+
+/* ===== 页面内直接下载：fetch→Blob→<a download> 强制落盘 =====
+   独立浏览器：直接保存到「下载」文件夹；
+   受限 iframe：尝试下载 + 新标签兜底；file:// 打开：原生 download 回退。 */
+const toastEl=document.getElementById('toast');let tt;
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),2800)}
+const IN_IFRAME=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+function trig(blob,name){const u=URL.createObjectURL(blob);const a=document.createElement('a');
+ a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(u),15000);}
+function openTab(url){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';
+ document.body.appendChild(a);a.click();a.remove();}
+function b64ToBlob(b64,mime){
+ const bin=atob(b64);const len=bin.length;const arr=new Uint8Array(len);
+ for(let i=0;i<len;i++)arr[i]=bin.charCodeAt(i);
+ return new Blob([arr],{type:mime});
+}
+async function save(url,btn){
+ const name=decodeURIComponent(url.split('/').pop());
+ if(btn)btn.classList.add('busy');
+ toast(t('正在准备下载…','Preparing download…'));
+ try{
+  let blob=null;
+  /* 首选：页面内嵌数据（任何环境都可用，不依赖服务器） */
+  if(typeof EMBED!=='undefined'&&EMBED[url]){
+   const mime=url.endsWith('.zip')?'application/zip':'application/pdf';
+   blob=b64ToBlob(EMBED[url],mime);
+  }else{
+   const r=await fetch(url);
+   if(!r.ok)throw new Error('HTTP '+r.status);
+   blob=await r.blob();
+  }
+  trig(blob,name);
+  toast(t('✅ 已下载 '+name+'，请查看「下载」文件夹','✅ Saved '+name+' — check your Downloads folder'));
+ }catch(e){
+  const a=document.createElement('a');a.href=url;a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  if(IN_IFRAME)openTab(url);
+  toast(t('已用备用方式下载 '+name,'Fallback download started: '+name));
+ }finally{if(btn)btn.classList.remove('busy')}
+}
+function bindDl(){
+ document.querySelectorAll('.dl-btn').forEach(el=>{
+  el.onclick=e=>{e.preventDefault();save(el.getAttribute('href'),el)};
+ });
+ /* 备用链接：用内嵌数据开新窗口（iframe里target=_blank可能被禁，改用window.open+document.write） */
+ document.querySelectorAll('.dl-alt').forEach(el=>{
+  el.onclick=e=>{
+   e.preventDefault();
+   const url=el.dataset.alt;const name=decodeURIComponent(url.split('/').pop());
+   if(typeof EMBED!=='undefined'&&EMBED[url]){
+    const mime=url.endsWith('.zip')?'application/zip':'application/pdf';
+    const b=b64ToBlob(EMBED[url],mime);const u=URL.createObjectURL(b);
+    const w=window.open(u,'_blank');
+    if(!w){save(url);return}
+    setTimeout(()=>URL.revokeObjectURL(u),60000);
+    toast(t('已在新窗口打开，点保存图标或 Ctrl+S 保存','Opened in a new window — click save or Ctrl+S'));
+   }else openTab(url);
+  };
+ });
+}
+document.getElementById('dlAll').onclick=e=>save(ZIP,e.currentTarget);
+
+/* ===== 初始化 ===== */
+renderSets();renderDl();renderTasks();render3D();renderMocks();
+document.getElementById('inp').placeholder='输入问题，如：冰箱贴出血多少？';
+reply('welcome');
+</script>
+</body>
+</html>

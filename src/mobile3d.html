@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#9B3B2E">
+<title>汉口·红砖档案 · 3D样品预览（手机版）</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<style>
+:root{--brick:#9B3B2E;--brick-d:#6E2A20;--cream:#F2E8D5;--brown:#4A3228;--copper:#C7A15A;--muted:#8a7663}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{overscroll-behavior-y:none}
+body{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--cream);color:var(--brown);padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+.zh-only{display:initial}.en-only{display:none}
+body.lang-en .zh-only{display:none}body.lang-en .en-only{display:initial}
+header{background:linear-gradient(135deg,var(--brick),var(--brick-d));color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;position:sticky;top:0;z-index:50;box-shadow:0 2px 10px rgba(110,42,32,.3)}
+header h1{font-size:17px;letter-spacing:1px}
+header .en-sub{font-size:10px;opacity:.85;letter-spacing:2px;margin-top:2px}
+.langbar{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top));display:flex;background:rgba(255,255,255,.18);border-radius:8px;overflow:hidden}
+.langbar button{border:none;background:transparent;color:#fff;font-size:12px;font-weight:700;padding:6px 11px;cursor:pointer}
+.langbar button.on{background:#fff;color:var(--brick-d)}
+.wrap{max-width:560px;margin:0 auto;padding:12px}
+.card{background:#fff;border:1px solid #eadbc2;border-radius:14px;padding:14px;margin-bottom:14px;box-shadow:0 2px 8px rgba(120,90,50,.06)}
+.card h2{font-size:14px;color:var(--brick-d);margin-bottom:4px}
+.sub{font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:10px}
+.d3-group{font-size:10px;color:var(--muted);font-weight:800;letter-spacing:1px;margin:8px 0 5px}
+.d3-pick{display:flex;gap:6px}
+.d3-pick button{flex:1;background:#fff;border:1.5px solid #e3c9a8;color:var(--brick-d);border-radius:10px;padding:9px 4px;font-size:12px;font-weight:700;cursor:pointer;transition:.15s;min-height:40px}
+.d3-pick button.on{background:var(--brick);color:#fff;border-color:var(--brick)}
+.d3-stage{background:radial-gradient(ellipse at 50% 30%,#fdf6e7,#f0e2c8);border:1px solid #eadbc2;border-radius:14px;height:min(58vh,430px);min-height:320px;display:grid;place-items:center;perspective:1100px;overflow:hidden;position:relative;touch-action:none;cursor:grab;margin-top:10px}
+.d3-scale{transform-style:preserve-3d}
+.d3-obj{position:relative;transform-style:preserve-3d;transition:transform .08s linear}
+.d3-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:4px;overflow:hidden}
+.d3-face img{width:100%;height:100%;object-fit:cover;display:block}
+.d3-back{transform:rotateY(180deg)}
+.d3-edge{position:absolute;background:#d8c8a8}
+.d3-hint{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:11px;color:var(--muted);pointer-events:none}
+.d3-btns{display:flex;gap:8px;margin-top:10px}
+.d3-btns button{flex:1;background:#fff;border:1.5px solid var(--brick);color:var(--brick-d);border-radius:10px;padding:11px 4px;font-size:13px;font-weight:700;cursor:pointer;min-height:44px}
+.d3-btns button:active{background:var(--brick);color:#fff}
+.note{font-size:11px;color:var(--muted);line-height:1.7;margin-top:10px;background:#faf4e6;border-radius:8px;padding:8px 10px}
+/* 明信片背面 */
+.pc-back{background:#fffdf6;padding:10px;font-size:9px;color:#8a7663}
+.pc-back .stamp{position:absolute;top:8px;right:8px;width:34px;height:40px;border:1.5px dashed #c9a86a;display:grid;place-items:center;font-size:8px;color:#c9a86a}
+.pc-back .zip{position:absolute;top:10px;left:10px;display:flex;gap:3px}
+.pc-back .zip i{width:13px;height:15px;border:1px solid #c9a86a;display:block}
+.pc-back .lines{position:absolute;left:10px;right:52px;top:44px;bottom:14px;display:flex;flex-direction:column;justify-content:space-evenly}
+.pc-back .lines i{border-top:1px solid #e0cfae;display:block}
+.pc-back .vline{position:absolute;top:36px;bottom:12px;left:56%;border-left:1px solid #e0cfae}
+.pc-back .brand{position:absolute;bottom:6px;left:10px;font-size:7px;letter-spacing:1px;color:#c9a86a}
+/* 帆布袋 */
+.tote-body{background:linear-gradient(160deg,#f5edda,#e9dcc0);border-radius:6px 6px 14px 14px;box-shadow:inset 0 0 30px rgba(120,90,50,.15)}
+.tote-body .weave{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(120,90,50,.05) 0 2px,transparent 2px 4px),repeating-linear-gradient(90deg,rgba(120,90,50,.05) 0 2px,transparent 2px 4px)}
+.tote-body .art{position:absolute;left:12%;right:12%;top:14%;bottom:16%;border-radius:3px;overflow:hidden;box-shadow:0 1px 4px rgba(90,60,30,.2)}
+.tote-body .art img{width:100%;height:100%;object-fit:cover}
+.tote-body .stitch{position:absolute;inset:6px;border:1.5px dashed rgba(140,100,60,.4);border-radius:4px 4px 10px 10px}
+.tote-handle{position:absolute;top:-52px;width:34%;height:70px;border:9px solid #e2d3b0;border-bottom:none;border-radius:40px 40px 0 0;box-shadow:inset 0 2px 3px rgba(120,90,50,.25)}
+/* 冰箱贴 */
+.mag-front{border-radius:10px;box-shadow:0 0 0 3px #fff,0 0 0 4px #e5d9c0}
+.mag-back{background:linear-gradient(135deg,#e8e8e8,#c6c6c6);border-radius:10px;display:grid;place-items:center;color:#8b8b8b;font-size:10px;letter-spacing:2px}
+/* 样机图 */
+.mock-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:4px}
+.mock{border:1px solid #eadbc2;border-radius:12px;overflow:hidden;background:#fff}
+.mock img{width:100%;aspect-ratio:1;object-fit:cover;display:block;cursor:zoom-in}
+.mock .cap{padding:10px 12px;font-size:12px;color:var(--brick-d);font-weight:700}
+.mock .cap small{display:block;font-weight:400;color:var(--muted);font-size:11px;margin-top:2px}
+.ai-tag{display:inline-block;background:#f6e7c8;color:#9a7b33;border-radius:5px;font-size:10px;padding:1px 6px;margin-left:6px;font-weight:700}
+/* 灯箱 */
+.lb{position:fixed;inset:0;background:rgba(30,18,12,.92);display:none;place-items:center;z-index:99;padding:12px}
+.lb.on{display:grid}
+.lb img{max-width:100%;max-height:88vh;border-radius:8px}
+.lb .x{position:absolute;top:calc(10px + env(safe-area-inset-top));right:14px;color:#fff;font-size:26px;background:none;border:none;cursor:pointer}
+footer{text-align:center;font-size:10px;color:var(--muted);padding:6px 16px;line-height:1.8}
+@media(min-width:480px){.mock-grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body class="lang-zh">
+<header>
+  <h1><span class="zh-only">汉口·红砖档案 · 3D样品</span><span class="en-only">Hankou Brick Archive · 3D</span></h1>
+  <div class="en-sub">HANKOU BRICK ARCHIVE · MOBILE 3D PREVIEW</div>
+  <div class="langbar">
+    <button id="btnZh" class="on">中</button>
+    <button id="btnEn">EN</button>
+  </div>
+</header>
+<div class="wrap">
+
+  <section class="card">
+    <h2><span class="zh-only">🧊 3D 样品预览 · 图案真实上身</span><span class="en-only">🧊 3D Sample Preview</span></h2>
+    <div class="sub">
+      <span class="zh-only">选图案 + 选产品，<b>单指拖动</b>旋转看正反面，<b>双击</b>翻面。3套图案 × 3产品随意组合。</span>
+      <span class="en-only">Pick a design + product. <b>Drag</b> to rotate, <b>double-tap</b> to flip. 3 designs × 3 products.</span>
+    </div>
+    <div class="d3-group"><span class="zh-only">选图案</span><span class="en-only">DESIGN</span></div>
+    <div class="d3-pick" id="d3Sets"></div>
+    <div class="d3-group"><span class="zh-only">选产品</span><span class="en-only">PRODUCT</span></div>
+    <div class="d3-pick" id="d3Prods"></div>
+    <div class="d3-stage" id="d3Stage">
+      <div class="d3-scale" id="d3Scale"><div class="d3-obj" id="d3Obj"></div></div>
+      <div class="d3-hint"><span class="zh-only">👆 单指拖动旋转 · 双击翻面</span><span class="en-only">👆 Drag to rotate · double-tap to flip</span></div>
+    </div>
+    <div class="d3-btns">
+      <button id="d3Flip"><span class="zh-only">🔄 翻面</span><span class="en-only">🔄 Flip</span></button>
+      <button id="d3Spin"><span class="zh-only">✨ 转一圈</span><span class="en-only">✨ Spin</span></button>
+      <button id="d3Reset"><span class="zh-only">↺ 复位</span><span class="en-only">↺ Reset</span></button>
+    </div>
+    <div class="note" id="d3Info"></div>
+  </section>
+
+  <section class="card">
+    <h2><span class="zh-only">📸 实物样机图</span><span class="en-only">📸 Realistic Mockups</span><span class="ai-tag"><span class="zh-only">AI生成·已标识</span><span class="en-only">AI-generated</span></span></h2>
+    <div class="sub"><span class="zh-only">点击可放大查看。印刷PDF请在电脑端工具页下载后按「实际大小100%」打印。</span><span class="en-only">Tap to zoom. Download print-ready PDFs on the desktop tool page.</span></div>
+    <div class="mock-grid" id="mockGrid"></div>
+  </section>
+
+</div>
+<footer>
+  <span class="zh-only">汉口·红砖档案 · №A红砖三角 / №B黎黄陂路604米 / №C茶港花窗<br>图案均为AI原创并已标识 · 历史建筑形制依据公开史料绘制</span>
+  <span class="en-only">Hankou Brick Archive · All designs AI-generated &amp; labeled<br>Historic architecture drawn per public historical records</span>
+</footer>
+<div class="lb" id="lb"><button class="x">✕</button><img id="lbImg" alt=""></div>
+
+<script>
+let lang='zh';
+const t=(zh,en)=>lang==='zh'?zh:en;
+const SETS=[
+ {code:'A',name:'红砖三角',nameEn:'Brick Triangle'},
+ {code:'B',name:'黎黄陂路604米',nameEn:'Li Huangpi Rd 604m'},
+ {code:'C',name:'茶港花窗',nameEn:'Tea Port Window'}
+];
+const PRODS=[
+ {id:'postcard',icon:'💌',n:'明信片',nEn:'Postcard'},
+ {id:'tote',icon:'👜',n:'帆布袋',nEn:'Tote'},
+ {id:'magnet',icon:'🧲',n:'冰箱贴',nEn:'Magnet'}
+];
+const TEX={A:'mockups/tex_红砖三角.jpg',B:'mockups/tex_黎黄陂路604米.jpg',C:'mockups/tex_茶港花窗.jpg'};
+const MOCKS=[
+ {img:'mockups/明信片样机A.jpg',zh:'№A《红砖三角》× 明信片',en:'№A The Brick Triangle × Postcard',dzh:'350g棉卡 · 100×148mm · 亚麻桌布实拍氛围',den:'350gsm cotton card · 100×148mm · linen scene'},
+ {img:'mockups/帆布袋样机B.jpg',zh:'№B《黎黄陂路604米》× 帆布袋',en:'№B Li Huangpi Rd × Tote',dzh:'本白棉麻丝网印 · 印花350×400mm · 红砖墙街景',den:'Natural cotton-linen screen print · 350×400mm · brick-wall street'},
+ {img:'mockups/冰箱贴样机C.jpg',zh:'№C《茶港花窗》× 冰箱贴',en:'№C Tea Port Window × Magnet',dzh:'3mm亮面亚克力 · 50×70mm圆角R4 · 冰箱门实景',den:'3mm glossy acrylic · 50×70mm R4 · on fridge door'}
+];
+let d3Set='A',d3Prod='postcard',rx=-8,ry=-22,drag=null,spinTimer=null,lastTap=0;
+const stage=document.getElementById('d3Stage'),obj=document.getElementById('d3Obj'),scaler=document.getElementById('d3Scale');
+function d3Apply(){obj.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`}
+function pcBackHTML(){return `<div class="pc-back" style="width:100%;height:100%;position:relative">
+ <div class="stamp">${t('邮票','STAMP')}</div>
+ <div class="zip"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+ <div class="lines"><i></i><i></i><i></i><i></i></div><div class="vline"></div>
+ <div class="brand">HANKOU BRICK ARCHIVE · №${d3Set}</div></div>`}
+function render3D(){
+ const tex=TEX[d3Set];
+ document.getElementById('d3Sets').innerHTML=SETS.map(s=>
+  `<button data-s="${s.code}" class="${s.code===d3Set?'on':''}">№${s.code} ${t(s.name,s.nameEn)}</button>`).join('');
+ document.getElementById('d3Prods').innerHTML=PRODS.map(p=>
+  `<button data-p="${p.id}" class="${p.id===d3Prod?'on':''}">${p.icon} ${t(p.n,p.nEn)}</button>`).join('');
+ document.querySelectorAll('#d3Sets button').forEach(b=>b.onclick=()=>{d3Set=b.dataset.s;render3D()});
+ document.querySelectorAll('#d3Prods button').forEach(b=>b.onclick=()=>{d3Prod=b.dataset.p;render3D()});
+ let W,H,front,back,extra='',depth=8;
+ if(d3Prod==='postcard'){
+  W=200;H=296;depth=5;
+  front=`<img src="${tex}" alt="">`;
+  back=pcBackHTML();
+  document.getElementById('d3Info').innerHTML=t('明信片 100×148mm · 350g棉卡<br>正面：图案满印 · 背面：邮票框+邮编格+书写线','Postcard 100×148mm · 350gsm card<br>Front: full art · Back: stamp box, zip codes, writing lines');
+ }else if(d3Prod==='tote'){
+  W=250;H=290;depth=14;
+  front=`<div class="tote-body" style="width:100%;height:100%;position:relative"><div class="weave"></div><div class="stitch"></div><div class="art"><img src="${tex}" alt=""></div></div>`;
+  back=`<div class="tote-body" style="width:100%;height:100%;position:relative"><div class="weave"></div><div class="stitch"></div><div class="art"><img src="${tex}" alt=""></div></div>`;
+  extra=`<div class="tote-handle" style="left:14%"></div><div class="tote-handle" style="right:14%"></div>`;
+  document.getElementById('d3Info').innerHTML=t('帆布袋 印花350×400mm · 本白棉麻<br>正反面同款印花 · 织纹+缝线+空心提手','Tote print 350×400mm · natural cotton-linen<br>Same print both sides · weave, stitching, open handles');
+ }else{
+  W=170;H=238;depth=9;
+  front=`<div class="mag-front" style="width:100%;height:100%"><img src="${tex}" alt="" style="border-radius:10px"></div>`;
+  back=`<div class="mag-back" style="width:100%;height:100%">MAGNET · ${t('磁吸背面','BACK')}</div>`;
+  document.getElementById('d3Info').innerHTML=t('冰箱贴 50×70mm · 圆角R4模切<br>3mm亮面亚克力 · 背面磁吸','Magnet 50×70mm · R4 die-cut<br>3mm glossy acrylic · magnetic back');
+ }
+ obj.style.width=W+'px';obj.style.height=H+'px';
+ obj.innerHTML=`${extra}
+  <div class="d3-face">${front}</div>
+  <div class="d3-face d3-back">${back}</div>
+  <div class="d3-edge" style="width:${depth}px;height:100%;right:${-depth/2}px;transform:rotateY(90deg);top:0"></div>
+  <div class="d3-edge" style="width:${depth}px;height:100%;left:${-depth/2}px;transform:rotateY(90deg);top:0"></div>
+  <div class="d3-edge" style="height:${depth}px;width:100%;top:${-depth/2}px;transform:rotateX(90deg);left:0"></div>
+  <div class="d3-edge" style="height:${depth}px;width:100%;bottom:${-depth/2}px;transform:rotateX(90deg);left:0"></div>`;
+ fitStage(W,H,d3Prod==='tote'?60:10);
+ d3Apply();
+}
+/* 按屏幕自适应缩放，保证小屏完整可见（含提手） */
+function fitStage(W,H,topExtra){
+ const sw=stage.clientWidth-28,sh=stage.clientHeight-40;
+ const s=Math.min(1,sw/W,sh/(H+topExtra));
+ scaler.style.transform=`scale(${s})`;
+}
+window.addEventListener('resize',()=>render3D());
+/* 触屏拖拽 + 双击（double-tap）翻面 */
+stage.addEventListener('pointerdown',e=>{
+ drag={x:e.clientX,y:e.clientY,rx,ry,moved:false};
+ try{stage.setPointerCapture(e.pointerId)}catch(_){}
+ const now=Date.now();
+ if(now-lastTap<320){ry+=180;d3Apply();lastTap=0;drag=null}
+ else lastTap=now;
+});
+stage.addEventListener('pointermove',e=>{if(!drag)return;
+ const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ if(Math.abs(dx)+Math.abs(dy)>6)drag.moved=true;
+ ry=drag.ry+dx*.45;rx=Math.max(-60,Math.min(60,drag.rx-dy*.3));d3Apply()});
+stage.addEventListener('pointerup',()=>drag=null);
+stage.addEventListener('pointercancel',()=>drag=null);
+stage.addEventListener('dblclick',()=>{ry+=180;d3Apply()});
+document.getElementById('d3Flip').onclick=()=>{ry+=180;d3Apply()};
+document.getElementById('d3Reset').onclick=()=>{rx=-8;ry=-22;d3Apply()};
+document.getElementById('d3Spin').onclick=()=>{
+ if(spinTimer)return;const start=ry,t0=performance.now();
+ spinTimer=setInterval(()=>{const p=(performance.now()-t0)/1600;
+  if(p>=1){clearInterval(spinTimer);spinTimer=null;ry=start+360;d3Apply();return}
+  ry=start+360*(p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2);d3Apply()},16);
+};
+function renderMocks(){
+ document.getElementById('mockGrid').innerHTML=MOCKS.map(m=>`
+  <div class="mock"><img src="${m.img}" alt="${t(m.zh,m.en)}" data-zoom="${m.img}">
+   <div class="cap">${t(m.zh,m.en)}<small>${t(m.dzh,m.den)} · ${t('AI生成样机','AI mockup')}</small></div></div>`).join('');
+}
+/* 灯箱 */
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg');
+document.addEventListener('click',e=>{const z=e.target.closest('[data-zoom]');
+ if(z){lbImg.src=z.dataset.zoom;lb.classList.add('on')}});
+lb.onclick=()=>lb.classList.remove('on');
+/* 语言切换 */
+function setLang(l){lang=l;
+ document.body.className='lang-'+l;
+ document.getElementById('btnZh').classList.toggle('on',l==='zh');
+ document.getElementById('btnEn').classList.toggle('on',l==='en');
+ render3D();renderMocks();
+}
+document.getElementById('btnZh').onclick=()=>setLang('zh');
+document.getElementById('btnEn').onclick=()=>setLang('en');
+render3D();renderMocks();
+</script>
+</body>
+</html>
